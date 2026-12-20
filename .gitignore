@@ -1,0 +1,25 @@
+# 临时文件（生成脚本、server、文档拆解等）
+_server.js
+index.html
+_docx_unpacked/
+_doc_content.txt
+_genci_scripts.js
+_check_*.js
+_inspect.js
+_extract_script.js
+_fix_*.js
+gen_roots.js
+merge_roots.js
+verify_*.js
+test_*.js
+check*.cjs
+insp.cjs
+
+# 系统 / 编辑器 / Trae
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+.trae/
+.screenshots/

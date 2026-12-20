@@ -1,0 +1,2494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>词根星球 · 四六级拆词背单词</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f4f7fd;--card:#fff;--ink:#10233d;--ink2:#5c748f;--ink3:#8ea3bb;
+  --line:#e4ecf8;--blue:#2563eb;--blue2:#3b82f6;--cyan:#22d3ee;
+  --shadow:0 10px 28px rgba(32,78,160,.09);
+  --shadow-sm:0 4px 14px rgba(32,78,160,.07);
+  --r:20px;
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1100px 520px at 6% -8%,#e2edff 0%,rgba(226,237,255,0) 62%),
+    radial-gradient(900px 460px at 100% 0%,#e4fbff 0%,rgba(228,251,255,0) 55%),
+    var(--bg);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 70px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(210,225,245,.7);
+}
+.topbar-in{max-width:1180px;margin:0 auto;padding:0 22px;height:66px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:.2px;cursor:pointer;user-select:none}
+.logo{
+  width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(140deg,#4f8bff,#1d4ed8);
+  box-shadow:0 6px 14px rgba(37,99,235,.35);
+}
+.logo svg{width:20px;height:20px}
+.brand small{display:block;font-size:10px;font-weight:500;color:var(--ink3);letter-spacing:1.6px;margin-top:1px}
+.nav{display:flex;gap:4px;margin-left:auto;background:#eef3fc;padding:4px;border-radius:999px}
+.navbtn{
+  border:0;background:transparent;padding:8px 15px;border-radius:999px;
+  font-size:13.5px;color:var(--ink2);font-weight:500;transition:.22s;white-space:nowrap;
+}
+.navbtn:hover{color:var(--blue)}
+.navbtn.on{background:#fff;color:var(--blue);font-weight:600;box-shadow:0 2px 8px rgba(37,99,235,.14)}
+.streak{
+  display:flex;align-items:center;gap:6px;font-size:12.5px;color:#b45309;
+  background:#fff7ed;border:1px solid #fde2c0;padding:6px 12px;border-radius:999px;margin-left:6px;white-space:nowrap;
+}
+.streak svg{width:14px;height:14px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.me-btn{
+  display:flex;align-items:center;gap:8px;border:1px solid #dfe9f8;background:#fff;
+  border-radius:999px;padding:5px 13px 5px 5px;font-size:13px;font-weight:600;color:var(--ink);
+  box-shadow:var(--shadow-sm);transition:.2s;
+}
+.me-btn:hover{border-color:#a9c5f5;transform:translateY(-1px)}
+.me-av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;
+  background:linear-gradient(140deg,#60a5fa,#2563eb)}
+
+/* ---------- 主页 · 关卡链 ---------- */
+.home-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:34px 0 20px;flex-wrap:wrap}
+.home-head h1{margin:14px 0 10px}
+.home-meta{font-size:12.5px;color:var(--ink2);margin:0}
+.home-meta b{color:#1d4ed8;font-size:14px}
+.home-actions{display:flex;gap:10px;flex-wrap:wrap}
+.action-card{
+  display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:11px 15px;font-size:13.5px;font-weight:600;color:var(--ink);box-shadow:var(--shadow-sm);transition:.22s;
+}
+.action-card:hover{transform:translateY(-2px);border-color:#a9c5f5;box-shadow:var(--shadow)}
+.ac-ico{width:26px;height:26px;border-radius:8px;background:#eef4ff;display:grid;place-items:center;color:#2563eb}
+.ac-ico svg{width:14px;height:14px}
+.action-card .badge{min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#e8f0ff;color:#1d4ed8;
+  font-size:11px;display:grid;place-items:center;font-weight:700}
+.chain-card{
+  position:relative;border-radius:28px;padding:20px 0 16px;overflow:hidden;
+  background:radial-gradient(800px 360px at 20% -20%,#1c3f83 0%,#0b1b3a 48%,#060f22 100%);
+  border:1px solid rgba(96,150,255,.22);
+  box-shadow:0 24px 50px rgba(9,26,58,.26),inset 0 0 80px rgba(59,130,246,.14);
+}
+.chain-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:
+    radial-gradient(1.6px 1.6px at 8% 24%,#fff,transparent),
+    radial-gradient(1.2px 1.2px at 22% 68%,#cfe4ff,transparent),
+    radial-gradient(1.8px 1.8px at 31% 18%,#fff,transparent),
+    radial-gradient(1.2px 1.2px at 44% 82%,#dbeafe,transparent),
+    radial-gradient(1.4px 1.4px at 58% 14%,#fff,transparent),
+    radial-gradient(1.2px 1.2px at 67% 74%,#cfe4ff,transparent),
+    radial-gradient(1.7px 1.7px at 79% 30%,#fff,transparent),
+    radial-gradient(1.2px 1.2px at 91% 62%,#dbeafe,transparent),
+    radial-gradient(1.3px 1.3px at 14% 88%,#fff,transparent),
+    radial-gradient(1.3px 1.3px at 86% 8%,#fff,transparent);
+}
+.chain-top{display:flex;justify-content:space-between;gap:12px;padding:0 26px 14px;font-size:11.5px;color:rgba(219,234,254,.55);flex-wrap:wrap}
+.chain-top b{color:#bfdbfe}
+.chain-vp{
+  position:relative;overflow:hidden;height:300px;width:min(672px,100%);margin:0 auto;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);
+}
+.chain-track{display:flex;gap:18px;align-items:center;height:100%;transition:transform .65s cubic-bezier(.22,.75,.25,1);will-change:transform}
+.pnode{
+  flex:0 0 210px;background:none;border:0;color:#fff;text-align:center;position:relative;
+  display:flex;flex-direction:column;align-items:center;gap:7px;padding:15px 2px 8px;transition:.25s;
+}
+.pnode::after{content:"";position:absolute;right:-18px;top:47%;width:18px;height:2px;background:rgba(147,197,253,.22)}
+.pnode:last-child::after{display:none}
+.pnode.done::after{background:linear-gradient(90deg,rgba(74,222,128,.5),rgba(147,197,253,.2))}
+.pn-badge{font-size:9.5px;letter-spacing:1.2px;color:rgba(219,234,254,.58);position:relative;z-index:3}
+.pnode.done .pn-badge{color:#a7f3c9}
+.pnode.lock .pn-badge{color:rgba(219,234,254,.35)}
+.pn-ball{
+  width:96px;height:96px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.5),rgba(255,255,255,0) 46%),
+             linear-gradient(145deg,var(--g1),var(--g2));
+  box-shadow:inset -10px -12px 26px rgba(2,10,26,.42),0 12px 26px rgba(0,0,0,.34);
+  transition:.3s cubic-bezier(.2,.7,.3,1);
+}
+.pn-ball svg{width:30px;height:30px;opacity:.95}
+.pn-no{position:absolute;top:9px;left:15px;font-size:9px;font-weight:700;opacity:.55;letter-spacing:1px}
+.pnode:hover .pn-ball{transform:scale(1.06)}
+.pnode.cur .pn-ball{
+  transform:scale(1.1);
+  box-shadow:inset -8px -10px 22px rgba(2,10,26,.35),0 0 0 7px rgba(125,175,255,.13),0 0 34px rgba(59,130,246,.5),0 16px 32px rgba(0,0,0,.4);
+}
+.pnode.cur .pn-ball::before{
+  content:"";position:absolute;inset:-10px;border-radius:50%;
+  border:1px dashed rgba(147,197,253,.45);animation:spin 14s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pnode.lock{opacity:.62;cursor:not-allowed}
+.pnode.lock .pn-ball{filter:grayscale(.85) brightness(.5)}
+.pnode.lock:hover .pn-ball{transform:none}
+.pn-check{
+  position:absolute;right:-2px;bottom:-1px;width:23px;height:23px;border-radius:50%;
+  background:#22c55e;border:2px solid #0b1b3a;display:grid;place-items:center;color:#fff;
+}
+.pn-check svg{width:12px;height:12px;stroke:#fff;stroke-width:2.6}
+.pn-title{font-size:14.5px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.pn-sub{font-size:10px;color:rgba(219,234,254,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.pn-state{font-size:9.5px;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.09);color:rgba(255,255,255,.62)}
+.pnode.cur .pn-state{background:rgba(96,165,250,.28);color:#dbeafe;font-weight:600}
+.pnode.done .pn-state{background:rgba(74,222,128,.16);color:#a7f3c9}
+.chain-foot{display:flex;align-items:center;gap:14px;padding:14px 26px 0;font-size:11px;color:rgba(219,234,254,.5);flex-wrap:wrap}
+.chain-foot b{color:#bfdbfe;font-weight:600}
+.chain-foot .pbar{flex:1;min-width:90px;height:5px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.chain-foot .pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#60a5fa);transition:width .5s}
+/* ---------- 关卡弹窗 ---------- */
+.lm{width:min(520px,100%);background:#fff;border-radius:24px;padding:28px;position:relative;box-shadow:0 30px 70px rgba(5,18,45,.35)}
+.lm-kicker{font-size:11px;font-weight:700;letter-spacing:1.2px;color:#2563eb;background:#eaf2ff;border-radius:7px;padding:4px 9px;display:inline-block}
+.lm-title{font-size:25px;font-weight:700;margin:12px 0 4px;letter-spacing:-.3px}
+.lm-root{font-size:13px;color:var(--ink2)}
+.lm-stats{display:flex;gap:18px;margin:16px 0 14px;font-size:12px;color:var(--ink3);flex-wrap:wrap}
+.lm-stats b{color:var(--ink);font-size:14px;margin-right:3px}
+.lm-status{background:#f7faff;border:1px dashed #d7e6fb;border-radius:12px;padding:12px 14px;font-size:12.5px;color:#3d5a7d;line-height:1.75}
+.lm-status b{color:#1d4ed8}
+.lm-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.lm-actions .btn{flex:1;justify-content:center;min-width:130px}
+/* ---------- 课程总览 ---------- */
+.ov{width:min(880px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:26px;padding:28px;position:relative;box-shadow:0 30px 70px rgba(5,18,45,.35)}
+.ov-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-right:30px}
+.ov-head h3{margin:0 0 6px;font-size:21px;letter-spacing:-.2px}
+.ov-head p{margin:0;font-size:12px;color:var(--ink3);line-height:1.65}
+.ov-count{font-size:12px;color:#1d4ed8;background:#eaf2ff;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.ov-themes{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.ov-theme{border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.ov-t-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;font-weight:600}
+.ov-t-head span{font-size:10.5px;color:var(--ink3);font-weight:400}
+.ov-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
+.ov-chip{text-align:left;border:1px solid #e2ebf9;border-radius:10px;padding:9px 11px;background:#fff;transition:.18s}
+.ov-chip:hover{border-color:#9bbcf5;transform:translateY(-1px)}
+.ov-chip .n{font-size:9.5px;color:var(--ink3);display:block}
+.ov-chip .t{font-weight:600;display:block;margin-top:2px;font-size:12.5px}
+.ov-chip .s{font-size:9.5px;color:var(--ink3);display:block;margin-top:2px}
+.ov-chip.done{border-color:#c9efdc;background:#f7fefb}
+.ov-chip.cur{border-color:#93b8f5;background:#f2f7ff}
+.ov-chip.lock{opacity:.55;background:#f8fafc;cursor:not-allowed}
+.ov-chip.lock:hover{transform:none;border-color:#e2ebf9}
+.ov-note{margin-top:16px;background:#fffbeb;border:1px solid #fdeec2;border-radius:11px;padding:11px 14px;font-size:12px;color:#8a6520;line-height:1.7}
+.ov-note.ok{background:#f0fdf6;border-color:#c9f0da;color:#166534}
+
+/* ---------- generic ---------- */
+.view{display:none}
+.view.active{display:block;animation:fadeUp .42s cubic-bezier(.2,.7,.3,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* ---------- 查前缀后缀 ---------- */
+.q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:12px}
+.q-card{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;box-shadow:var(--shadow-sm);transition:.18s}
+.q-card:hover{border-color:#a9c5f5;box-shadow:var(--shadow);transform:translateY(-1px)}
+.q-label{font-family:var(--font-display,inherit);font-size:13px;font-weight:700;color:#1d4ed8}
+.q-mean{font-size:12px;color:var(--ink2);margin:3px 0 6px}
+.q-tags{display:flex;flex-wrap:wrap;gap:4px}
+.q-count{font-size:11px;font-weight:600;color:#94a3b8;margin-left:4px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;
+  color:#1d4ed8;background:#e8f0ff;border-radius:999px;padding:6px 12px;letter-spacing:.3px;
+}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:#3b82f6;display:block}
+h1{margin:16px 0 12px;font-size:clamp(27px,3.6vw,40px);line-height:1.18;letter-spacing:-.6px}
+h1 em{font-style:normal;color:var(--blue);position:relative}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:9px;background:#dbeafe;z-index:-1;border-radius:4px}
+.lead{color:var(--ink2);font-size:15px;line-height:1.75;max-width:52ch;margin:0}
+.btn{
+  border:0;border-radius:999px;padding:13px 26px;font-size:14.5px;font-weight:600;
+  display:inline-flex;align-items:center;gap:8px;transition:.22s;
+}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;box-shadow:0 10px 22px rgba(37,99,235,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(37,99,235,.36)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.btn-ghost:hover{border-color:#a9c5f5;color:var(--blue);transform:translateY(-2px)}
+.btn-sm{padding:8px 15px;font-size:12.5px;border-radius:10px}
+.btn-soft{background:#eef4ff;color:#1d4ed8;border:1px solid #dbe7ff}
+.btn-soft:hover{background:#e3edff}
+
+.hero{
+  margin-top:26px;border-radius:28px;padding:38px 38px 34px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#ffffff 0%,#f2f7ff 58%,#eaf3ff 100%);
+  border:1px solid #e6eefb;box-shadow:var(--shadow);
+  display:flex;gap:34px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+}
+.hero::before{content:"";position:absolute;width:340px;height:340px;right:-90px;top:-140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(96,165,250,.28),rgba(96,165,250,0) 68%)}
+.hero::after{content:"";position:absolute;width:220px;height:220px;left:40%;bottom:-150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,211,238,.22),rgba(34,211,238,0) 68%)}
+.hero-main{position:relative;z-index:2;flex:1 1 460px}
+.hero-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.today{
+  position:relative;z-index:2;flex:0 0 262px;background:rgba(255,255,255,.86);
+  border:1px solid #e5eefb;border-radius:22px;padding:20px 22px;box-shadow:var(--shadow-sm);
+}
+.today-top{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--ink2)}
+.today-num{display:flex;align-items:baseline;gap:6px;margin:8px 0 2px}
+.today-num b{font-size:42px;line-height:1;color:var(--blue);letter-spacing:-1px}
+.today-num span{font-size:12.5px;color:var(--ink3)}
+.today-tip{font-size:12px;color:var(--ink3);line-height:1.6;margin:6px 0 14px}
+.today-bar{height:6px;border-radius:99px;background:#e8f0fe;overflow:hidden}
+.today-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#3b82f6)}
+.mini-stats{display:flex;gap:16px;margin-top:14px}
+.mini-stats div{font-size:11.5px;color:var(--ink3)}
+.mini-stats strong{display:block;font-size:16px;color:var(--ink);margin-top:2px}
+/* 当前进度条 */
+.now-chip{display:inline-flex;align-items:center;gap:9px;background:#eef4ff;border:1px solid #dbe7ff;color:#1d4ed8;
+  border-radius:13px;padding:11px 16px;font-size:13px;font-weight:600}
+.now-chip span{font-weight:500;color:#5b7db3}
+.now-chip i{width:7px;height:7px;border-radius:50%;background:#3b82f6;display:block;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(59,130,246,.35)}50%{box-shadow:0 0 0 6px rgba(59,130,246,0)}}
+.today-progress{margin:10px 0 2px}
+.tp-row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink3);margin-bottom:6px}
+.tp-row b{color:#1d4ed8}
+.tp-note{font-size:11.5px;color:var(--ink3);margin-top:7px}
+/* 导学关卡条 */
+.course-strip{
+  position:relative;z-index:2;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:linear-gradient(100deg,rgba(59,130,246,.18),rgba(34,211,238,.08));
+  border:1px solid rgba(125,175,255,.32);border-radius:16px;padding:13px 16px;margin-bottom:16px;cursor:pointer;transition:.22s;
+}
+.course-strip:hover{background:linear-gradient(100deg,rgba(59,130,246,.28),rgba(34,211,238,.14));border-color:rgba(147,197,253,.55)}
+.cs-no{font-size:10.5px;font-weight:700;letter-spacing:1px;color:#bfdbfe;border:1px solid rgba(191,219,254,.35);
+  border-radius:6px;padding:3px 7px;white-space:nowrap}
+.cs-txt b{display:block;font-size:14px;color:#fff;font-weight:600}
+.cs-txt span{display:block;font-size:11px;color:rgba(219,234,254,.6);margin-top:2px}
+.cs-state{margin-left:auto;font-size:11.5px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1);color:#dbeafe;white-space:nowrap}
+.cs-state.done{background:rgba(74,222,128,.16);color:#86efac}
+.cs-state.cur{background:rgba(96,165,250,.25);color:#dbeafe}
+/* 星球上的三关节点 */
+.pchain{display:flex;gap:4px;margin-top:1px}
+.pchain i{
+  width:19px;height:16px;border-radius:5px;font-size:9px;font-style:normal;display:grid;place-items:center;
+  background:rgba(255,255,255,.1);color:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.12);
+}
+.pchain i.done{background:rgba(74,222,128,.22);color:#a7f3c9;border-color:rgba(134,239,172,.35)}
+.pchain i.cur{background:rgba(96,165,250,.3);color:#fff;border-color:rgba(147,197,253,.65);box-shadow:0 0 0 3px rgba(96,165,250,.16)}
+.planet.locked .pchain i{opacity:.5}
+
+/* ---------- map ---------- */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:38px 0 14px;flex-wrap:wrap}
+.sec-head h2{font-size:20px;margin:0 0 5px;letter-spacing:-.2px}
+.sec-head p{margin:0;font-size:12.5px;color:var(--ink3)}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--ink3);align-items:center}
+.legend b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.map-card{
+  position:relative;border-radius:28px;padding:26px 24px 20px;overflow:hidden;
+  background:radial-gradient(900px 380px at 18% -10%,#1c3f83 0%,#0b1b3a 46%,#060f22 100%);
+  border:1px solid rgba(96,150,255,.22);
+  box-shadow:0 24px 50px rgba(9,26,58,.28),inset 0 0 90px rgba(59,130,246,.16);
+}
+.map-card .stars{position:absolute;inset:0;pointer-events:none}
+.map-card .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.18}50%{opacity:.85}}
+.grid-planets{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,1fr);gap:6px 8px}
+.planet{
+  background:none;border:0;padding:12px 4px 10px;border-radius:18px;color:#fff;
+  display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;transition:.25s;
+}
+.planet:hover{background:rgba(255,255,255,.045);transform:translateY(-3px)}
+.ball{
+  width:88px;height:88px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.55),rgba(255,255,255,0) 46%),
+             linear-gradient(145deg,var(--g1),var(--g2));
+  box-shadow:inset -10px -12px 26px rgba(2,10,26,.4),0 12px 26px rgba(0,0,0,.34);
+  transition:.3s cubic-bezier(.2,.7,.3,1);
+  animation:float 7s ease-in-out infinite;
+}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.planet:nth-child(2n) .ball{animation-delay:-1.6s}
+.planet:nth-child(3n) .ball{animation-delay:-3.2s}
+.planet:nth-child(5n) .ball{animation-delay:-4.6s}
+.planet:hover .ball{transform:scale(1.07);box-shadow:inset -8px -10px 22px rgba(2,10,26,.35),0 0 0 7px rgba(125,175,255,.12),0 18px 34px rgba(0,0,0,.42)}
+.ball svg{width:26px;height:26px;opacity:.92;position:relative;z-index:2}
+.ball .no{position:absolute;top:8px;left:12px;font-size:10px;font-weight:700;opacity:.55;letter-spacing:1px}
+.planet-name{font-size:13px;font-weight:600;letter-spacing:.2px;white-space:nowrap}
+.planet-meta{font-size:10.5px;color:rgba(255,255,255,.5);margin-top:-4px;white-space:nowrap}
+.planet-bar{width:70px;height:3px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:1px}
+.planet-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#67e8f9,#60a5fa)}
+.planet.locked .ball{filter:grayscale(.75) brightness(.55)}
+.planet.locked:hover .ball{transform:none}
+.planet .lock{position:absolute;top:20px;right:14px;z-index:3;opacity:.8}
+.planet .lock svg{width:13px;height:13px;stroke:#dbeafe}
+.planet.locked .planet-name{color:rgba(255,255,255,.55)}
+.map-foot{position:relative;z-index:2;display:flex;justify-content:space-between;gap:14px;margin-top:14px;padding-top:14px;
+  border-top:1px solid rgba(255,255,255,.08);font-size:11.5px;color:rgba(255,255,255,.42);flex-wrap:wrap}
+.map-foot b{color:#93c5fd;font-weight:600}
+
+/* ---------- page head / breadcrumb ---------- */
+.page-head{display:flex;align-items:flex-start;gap:16px;margin:26px 0 20px}
+.back{
+  width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;
+  display:grid;place-items:center;color:var(--ink2);flex:0 0 auto;box-shadow:var(--shadow-sm);transition:.2s;
+}
+.back:hover{color:var(--blue);border-color:#bcd3f7;transform:translateX(-2px)}
+.back svg{width:17px;height:17px}
+.page-head h2{margin:0 0 6px;font-size:24px;letter-spacing:-.3px}
+.page-head .tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:7px;background:#eef4ff;color:#3b64a8;font-weight:500}
+.page-head .sub{margin:8px 0 0;font-size:13px;color:var(--ink2);line-height:1.65;max-width:70ch}
+
+/* ---------- family card ---------- */
+.fam-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.fam-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;
+  box-shadow:var(--shadow-sm);transition:.25s;position:relative;overflow:hidden;
+}
+.fam-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#60a5fa,#2563eb);opacity:.85}
+.fam-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d3e2f8}
+.fam-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.fam-root{font-size:19px;font-weight:700;color:#1e40af;letter-spacing:.2px}
+.fam-mean{font-size:13px;color:var(--ink2);margin-top:4px}
+.fam-count{font-size:11px;color:var(--ink3);background:#f4f8ff;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.fam-note{
+  margin:14px 0 12px;font-size:12px;line-height:1.65;color:#6b5a2e;background:#fffaeb;
+  border:1px solid #fdeec2;border-radius:10px;padding:8px 11px;
+}
+.fam-note b{color:#b45309;font-weight:600}
+.fam-words{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.wchip{font-size:12px;padding:4px 9px;border-radius:8px;background:#f2f7ff;color:#3a5a86;border:1px solid #e6effb}
+.wchip.done{background:#e9fbf2;color:#0f7a4d;border-color:#c6f0dc}
+.fam-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fam-prog{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink3);flex:1}
+.fam-prog .bar{flex:1;max-width:120px;height:5px;border-radius:99px;background:#edf3fc;overflow:hidden}
+.fam-prog .bar i{display:block;height:100%;background:linear-gradient(90deg,#4ade80,#22c55e);border-radius:99px}
+
+/* ---------- 课时链条 ---------- */
+.course-box{
+  border:1.5px solid #dbe7fa;border-radius:24px;padding:20px 22px 22px;
+  background:linear-gradient(160deg,#fdfefe,#f4f9ff 70%,#eef6ff);box-shadow:var(--shadow-sm);
+}
+.course-box-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.course-box-top b{font-size:14.5px}
+.course-box-top span{font-size:11.5px;color:var(--ink3)}
+.lesson-chain{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;position:relative}
+.lesson-card{
+  position:relative;text-align:left;background:#fff;border:1.5px solid #e0eafa;border-radius:16px;
+  padding:16px 16px 14px;transition:.22s;box-shadow:0 3px 10px rgba(37,99,235,.05);cursor:pointer;
+}
+.lesson-card:not(:last-child)::after{
+  content:"→";position:absolute;right:-24px;top:50%;transform:translateY(-50%);
+  color:#9db9e0;font-size:16px;font-weight:600;
+}
+.lesson-card:hover{transform:translateY(-3px);border-color:#a9c8f8;box-shadow:0 10px 22px rgba(37,99,235,.12)}
+.lesson-card.current{border-color:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.1),0 10px 22px rgba(37,99,235,.14)}
+.lesson-card.done{background:#fbfefc;border-color:#c9efdc}
+.lesson-card.locked{background:#f8fafd;border-color:#e8eef7;cursor:not-allowed}
+.lesson-card.locked:hover{transform:none;box-shadow:none;border-color:#e8eef7}
+.lc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lc-no{font-size:10.5px;font-weight:700;letter-spacing:.8px;color:#3b82f6;background:#eaf2ff;border-radius:6px;padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:72%}
+.lesson-card.done .lc-no{color:#0f7a4d;background:#e9fbf2}
+.lesson-card.locked .lc-no{color:#94a3b8;background:#eef2f8}
+.lc-state{font-size:10.5px;color:var(--ink3)}
+.lesson-card.current .lc-state{color:#1d4ed8;font-weight:600}
+.lesson-card.done .lc-state{color:#0f7a4d}
+.lc-root{font-size:15.5px;font-weight:700;color:#16325c;margin:11px 0 4px;letter-spacing:.2px;word-break:break-word}
+.lesson-card.locked .lc-root{color:#93a5bd}
+.lc-mean{font-size:11.5px;color:var(--ink2)}
+.lc-foot{display:flex;align-items:center;gap:8px;margin-top:12px}
+.lc-foot .mini-bar{flex:1;height:4px;border-radius:99px;background:#eef3fb;overflow:hidden}
+.lc-foot .mini-bar i{display:block;height:100%;background:linear-gradient(90deg,#4ade80,#22c55e);border-radius:99px}
+.lc-foot span{font-size:10.5px;color:var(--ink3);white-space:nowrap}
+
+/* ---------- word list ---------- */
+.word-list{display:flex;flex-direction:column;gap:10px}
+.word-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden;transition:.2s}
+.word-card:hover{border-color:#d6e4f8}
+.word-head{display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer}
+.word-head .w{font-size:18px;font-weight:700;letter-spacing:.2px}
+.word-head .ph{font-size:12px;color:var(--ink3)}
+.word-head .m{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+.word-head .spk{
+  width:30px;height:30px;border-radius:50%;border:1px solid #dce8fa;background:#f5f9ff;
+  display:grid;place-items:center;color:#3b82f6;flex:0 0 auto;transition:.2s;
+}
+.word-head .spk:hover{background:#e6f0ff;transform:scale(1.06)}
+.word-head .spk svg{width:14px;height:14px}
+.word-body{display:none;padding:0 18px 18px;border-top:1px dashed #eaf0fa}
+.word-card.open .word-body{display:block;animation:fadeUp .3s}
+.parts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 10px}
+.part{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:58px;padding:7px 12px;border-radius:10px;font-weight:700;font-size:15px}
+.part small{font-size:10.5px;font-weight:500;opacity:.8}
+.part.pre{background:#fff1e6;color:#c2410c;border:1px solid #ffdfc4}
+.part.root{background:#e6efff;color:#1d4ed8;border:1px solid #cfe0ff}
+.part.suf{background:#e9fbf1;color:#15803d;border:1px solid #c9f0da}
+.plus{color:#b9c9dd;font-size:14px}
+.logic{font-size:13px;color:var(--ink);background:#f7faff;border-radius:10px;padding:9px 12px;margin:0 0 8px;line-height:1.7}
+.logic b{color:#1d4ed8}
+.ex{font-size:12.5px;color:var(--ink2);line-height:1.7;margin:0}
+.ex i{font-style:normal;color:var(--ink3);margin-right:6px;font-size:11px}
+.wmark{margin-left:10px;font-size:11px;color:#0f7a4d;background:#e9fbf2;border:1px solid #c6f0dc;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.fam-actions{display:flex;gap:10px;margin:20px 0 0;flex-wrap:wrap}
+
+/* ---------- game ---------- */
+.game-wrap{max-width:780px;margin:0 auto}
+.game-top{display:flex;align-items:center;gap:14px;margin:22px 0 18px}
+.gbar{flex:1;height:8px;border-radius:99px;background:#e7eefb;overflow:hidden}
+.gbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#3b82f6);transition:width .4s}
+.gcount{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.game-card{
+  background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px 26px 26px;
+  box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden;
+}
+.game-card::before{content:"";position:absolute;width:320px;height:320px;left:50%;top:-200px;transform:translateX(-50%);
+  border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.16),transparent 68%)}
+.gword{position:relative;z-index:2;font-size:clamp(30px,5vw,42px);font-weight:700;letter-spacing:1px}
+.gph{font-size:13px;color:var(--ink3);margin-top:6px;letter-spacing:.3px}
+.gtip{font-size:13px;color:var(--ink2);margin:16px 0 4px}
+.slots{display:flex;justify-content:center;gap:10px;margin:20px 0 24px;flex-wrap:wrap}
+.slot{
+  min-width:98px;min-height:66px;border:2px dashed #cddcf3;border-radius:14px;background:#fafcff;
+  display:grid;place-items:center;position:relative;padding:18px 12px 8px;transition:.2s;
+}
+.slot .lbl{position:absolute;top:6px;left:0;right:0;text-align:center;font-size:10px;color:#a8bad0;letter-spacing:1px}
+.slot.over{border-color:#60a5fa;background:#eef6ff}
+.slot.filled{border-style:solid;border-color:#a9c8f8;background:#eaf3ff;animation:pop .28s cubic-bezier(.2,.8,.3,1.2)}
+.slot.filled .txt{font-size:19px;font-weight:700;color:#1e40af}
+.slot.filled .gl{font-size:10.5px;color:#5b86c9;margin-top:2px}
+.slot.wrong{animation:shake .36s;border-color:#fca5a5;background:#fff1f1}
+@keyframes pop{from{transform:scale(.9);opacity:.5}to{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.tray{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;min-height:58px;padding:4px 0}
+.piece{
+  border:1.5px solid #d7e4f8;background:#fff;border-radius:12px;padding:11px 18px;
+  font-size:18px;font-weight:700;color:#16325c;box-shadow:0 4px 12px rgba(37,99,235,.1);
+  transition:.18s;cursor:grab;user-select:none;
+}
+.piece:hover{transform:translateY(-3px);border-color:#93b8f5;box-shadow:0 8px 18px rgba(37,99,235,.16)}
+.piece:active{cursor:grabbing}
+.piece.flash{animation:flash 1s ease 2;border-color:#fbbf24;background:#fffbeb}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,0)}50%{box-shadow:0 0 0 6px rgba(251,191,36,.28)}}
+.game-tools{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.gsuccess{text-align:center;padding:6px 0 4px;animation:fadeUp .35s}
+.check-circle{width:54px;height:54px;border-radius:50%;background:#e9fbf2;border:1px solid #bbf0d3;display:grid;place-items:center;margin:0 auto 12px;color:#16a34a}
+.check-circle svg{width:26px;height:26px}
+.formula{font-size:19px;font-weight:700;letter-spacing:.3px;color:#16325c;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.formula i{font-style:normal;color:#b9c9dd;font-weight:500}
+.glogic{font-size:14px;color:#1d4ed8;background:#eef4ff;display:inline-block;padding:7px 14px;border-radius:999px;margin:12px 0 4px}
+.gex{font-size:12.5px;color:var(--ink2);margin:10px auto 0;max-width:48ch;line-height:1.7}
+.gsuccess .row,.summary .row{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.summary{text-align:center;padding:20px 10px}
+.summary .big{font-size:44px;font-weight:700;color:var(--blue);line-height:1}
+.summary .lbl2{font-size:12.5px;color:var(--ink3);margin-top:6px}
+
+/* ---------- review ---------- */
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.level{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;
+  box-shadow:var(--shadow-sm);position:relative;overflow:hidden;transition:.25s;
+}
+.level:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.lv-badge{font-size:11px;font-weight:700;letter-spacing:1px;color:#fff;border-radius:8px;padding:4px 9px;display:inline-block}
+.lv1{background:#38bdf8}.lv2{background:#6366f1}.lv3{background:#0ea5e9}
+.level h3{margin:14px 0 6px;font-size:17px}
+.level p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.65;min-height:42px}
+.level .cnt{font-size:12px;color:var(--ink3);margin:14px 0 12px}
+.level .cnt b{color:var(--blue);font-size:16px}
+.review-note{
+  margin-top:18px;background:#f7faff;border:1px dashed #cfdffb;border-radius:14px;padding:14px 16px;
+  font-size:12.5px;color:var(--ink2);line-height:1.75;
+}
+.review-note b{color:#1d4ed8}
+.quiz-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow);max-width:640px;margin:0 auto}
+.qtag{font-size:11.5px;color:#1d4ed8;background:#eaf2ff;padding:5px 10px;border-radius:7px;display:inline-block;font-weight:600;letter-spacing:.5px}
+.qword{font-size:32px;font-weight:700;margin:18px 0 2px;text-align:center;letter-spacing:.5px}
+.qph{font-size:13px;color:var(--ink3);text-align:center;margin:0 0 18px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{
+  text-align:left;background:#fff;border:1.5px solid #e2ebf9;border-radius:12px;padding:12px 16px;
+  font-size:14px;color:var(--ink);transition:.18s;
+}
+.opt:hover{border-color:#9bbcf5;background:#f8fbff}
+.opt.correct{border-color:#4ade80;background:#effdf5;color:#15803d;font-weight:600}
+.opt.wrong{border-color:#fca5a5;background:#fff4f4;color:#b91c1c}
+.opt:disabled{cursor:default}
+.dict-row{display:flex;gap:10px;margin-top:18px}
+.dict-input{
+  flex:1;border:1.5px solid #e2ebf9;border-radius:12px;padding:12px 15px;font-size:16px;outline:none;transition:.2s;
+}
+.dict-input:focus{border-color:#7aa7ef;box-shadow:0 0 0 4px rgba(59,130,246,.1)}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:12px;color:var(--ink3)}
+
+/* ---------- notebook ---------- */
+.nb-intro{
+  background:linear-gradient(120deg,#eef4ff,#eefbfb);border:1px solid #dbe7fa;border-radius:14px;
+  padding:14px 18px;font-size:12.5px;color:#3d5a7d;line-height:1.75;margin-bottom:16px;
+}
+.nb-intro b{color:#1d4ed8}
+.nb-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow-sm)}
+.card h3{margin:0 0 6px;font-size:16px}
+.card .hint{font-size:12px;color:var(--ink3);margin:0 0 16px;line-height:1.65}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;color:var(--ink2);margin-bottom:6px;font-weight:500}
+.input{
+  width:100%;border:1.5px solid #e2ebf9;border-radius:11px;padding:11px 13px;font-size:14px;
+  outline:none;transition:.2s;background:#fbfdff;
+}
+.input:focus{border-color:#7aa7ef;background:#fff;box-shadow:0 0 0 4px rgba(59,130,246,.09)}
+.split3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.nb-fb{margin-top:14px}
+.fb-ok{background:#f0fdf6;border:1px solid #c9f0da;border-radius:12px;padding:14px;font-size:13px;color:#166534;line-height:1.7}
+.fb-ok b{font-size:15px}
+.fb-no{background:#fffaf0;border:1px solid #fde9c2;border-radius:12px;padding:14px;font-size:13px;color:#92400e;line-height:1.7}
+.root-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.root-chips button{font-size:12px;border:1px solid #dfeafa;background:#f7faff;color:#3a5a86;border-radius:7px;padding:4px 9px}
+.root-chips button:hover{border-color:#9bbcf5;color:#1d4ed8}
+.nb-list{display:flex;flex-direction:column;gap:9px;max-height:430px;overflow:auto;padding-right:2px}
+.nb-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfdff}
+.nb-item .r1{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.nb-item .w{font-weight:700;font-size:14.5px}
+.nb-item .d{font-size:11px;color:var(--ink3)}
+.nb-item .s{font-size:12px;color:#3b64a8;margin-top:5px;letter-spacing:.2px}
+.nb-item .m{font-size:12px;color:var(--ink2);margin-top:3px}
+.nb-empty{text-align:center;color:var(--ink3);font-size:12.5px;padding:26px 10px;line-height:1.8}
+
+/* ---------- profile ---------- */
+.profile-head{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow-sm);flex-wrap:wrap}
+.avatar{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:23px;font-weight:700;color:#fff;
+  background:linear-gradient(140deg,#60a5fa,#2563eb);box-shadow:0 8px 18px rgba(37,99,235,.3)}
+.pname{font-size:19px;font-weight:700}
+.pdesc{font-size:12.5px;color:var(--ink3);margin-top:4px}
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.pstat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm)}
+.pstat span{font-size:11.5px;color:var(--ink3)}
+.pstat b{display:block;font-size:26px;margin-top:6px;letter-spacing:-.5px}
+.pstat b small{font-size:12px;color:var(--ink3);font-weight:500;margin-left:3px}
+.chart{display:flex;align-items:flex-end;gap:12px;height:132px;margin-top:18px;padding-top:6px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.chart .col i{width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#60a5fa,#2563eb);opacity:.85;transition:.3s}
+.chart .col span{font-size:10.5px;color:var(--ink3)}
+.setting{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 2px;border-bottom:1px solid #f0f5fc}
+.setting:last-child{border-bottom:0}
+.setting .st{font-size:13.5px;font-weight:500}
+.setting .sd{font-size:11.5px;color:var(--ink3);margin-top:3px}
+.switch{width:42px;height:24px;border-radius:99px;background:#dbe6f6;border:0;position:relative;transition:.2s;flex:0 0 auto}
+.switch::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.switch.on{background:#3b82f6}
+.switch.on::after{left:21px}
+
+/* ---------- modal / guide ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:120;display:none;place-items:center;padding:20px;
+  background:rgba(8,20,45,.55);backdrop-filter:blur(6px);
+}
+.overlay.open{display:grid;animation:fadeUp .3s}
+.guide{
+  width:min(680px,100%);background:#fff;border-radius:26px;padding:30px 30px 24px;position:relative;
+  box-shadow:0 30px 80px rgba(5,18,45,.4);max-height:92vh;overflow:auto;
+}
+.gclose{position:absolute;right:18px;top:16px;width:32px;height:32px;border:0;background:#f2f6fd;border-radius:50%;
+  color:var(--ink2);display:grid;place-items:center}
+.gclose:hover{background:#e8effb}
+.gclose svg{width:15px;height:15px}
+.gkicker{font-size:11.5px;font-weight:700;color:#2563eb;letter-spacing:1.4px;margin:0 0 10px}
+.guide h3{margin:0 0 12px;font-size:22px;letter-spacing:-.3px;line-height:1.35}
+.guide p{font-size:13.5px;line-height:1.85;color:#40566f;margin:0 0 12px}
+.guide b{color:#1d4ed8}
+.gdemo{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#f7faff;border:1px solid #e6eefb;border-radius:14px;padding:16px;margin:16px 0}
+.gchip{padding:7px 12px;border-radius:9px;font-weight:700;font-size:15px}
+.gchip.pre{background:#fff1e6;color:#c2410c}
+.gchip.root{background:#e6efff;color:#1d4ed8}
+.gchip.suf{background:#e9fbf1;color:#15803d}
+.gplus{color:#b9c9dd;font-weight:600}
+.gres{font-size:13px;color:#15803d;background:#effdf5;border-radius:8px;padding:7px 10px}
+.ggroups{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+.ggroups div{background:#f7faff;border:1px solid #e6eefb;border-radius:11px;padding:10px 12px}
+.ggroups span{font-size:10.5px;color:var(--ink3);letter-spacing:.6px}
+.ggroups p{margin:4px 0 0;font-size:13.5px;font-weight:700;color:#1e40af;letter-spacing:.6px}
+.guide .gtip{font-size:12.5px !important;background:#fffbeb;border:1px solid #fdeec2;border-radius:10px;padding:10px 12px;color:#8a6520 !important}
+.gfinal{background:linear-gradient(135deg,#eef4ff,#e6f7ff);border-radius:14px;padding:16px;font-size:13.5px;color:#1e40af;line-height:1.7;margin:16px 0 4px}
+.gfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#dbe6f6;display:block;transition:.2s}
+.dots i.on{background:#2563eb;width:18px;border-radius:99px}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{
+  background:#10233d;color:#fff;font-size:13px;padding:10px 18px;border-radius:999px;
+  box-shadow:0 12px 28px rgba(5,18,45,.3);animation:toastIn .3s ease,toastOut .3s ease 2.1s forwards;max-width:88vw;
+}
+.toast.ok{background:#0f7a4d}
+.toast.warn{background:#b45309}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-8px)}}
+
+@media (max-width:980px){
+  .grid-planets{grid-template-columns:repeat(4,1fr)}
+  .levels{grid-template-columns:1fr}
+  .nb-grid{grid-template-columns:1fr}
+  .fam-grid{grid-template-columns:1fr}
+  .lesson-chain{grid-template-columns:1fr;gap:22px}
+  .lesson-card:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-21px;transform:translateX(50%)}
+}
+@media (max-width:760px){
+  .wrap{padding:0 15px 60px}
+  .topbar-in{padding:0 15px;height:60px;gap:10px}
+  .brand span{display:none}
+  .navbtn{padding:7px 10px;font-size:12px}
+  .streak{display:none}
+  .me-btn{padding:4px 10px 4px 4px;font-size:12px}
+  .me-av{width:26px;height:26px;font-size:11px}
+  .home-head{margin:24px 0 16px;gap:14px}
+  .home-head h1{font-size:25px}
+  .home-actions{width:100%}
+  .action-card{flex:1;justify-content:center;padding:10px 8px;font-size:13px}
+  .chain-vp{height:250px}
+  .chain-track{gap:14px}
+  .pnode{flex:0 0 154px;padding:6px 0}
+  .pnode::after{right:-14px;width:14px}
+  .pn-ball{width:76px;height:76px}
+  .pn-ball svg{width:24px;height:24px}
+  .pn-badge{font-size:9px}
+  .pn-title{font-size:13px}
+  .pn-sub{font-size:9px;max-width:140px}
+  .pn-state{font-size:9px;padding:2px 7px}
+  .pn-check{width:20px;height:20px}
+  .lm{padding:22px 18px}
+  .ov{padding:20px 16px}
+  .ov-chips{grid-template-columns:1fr}
+  .ov-head h3{font-size:19px}
+  .chain-top,.chain-foot{padding-left:16px;padding-right:16px;font-size:10.5px}
+  .chain-foot{gap:9px}
+  .hero{padding:26px 20px;border-radius:22px;gap:22px}
+  .today{flex:1 1 100%}
+  .pstats{grid-template-columns:repeat(2,1fr)}
+  .guide{padding:24px 20px 20px}
+  .ggroups{grid-template-columns:repeat(2,1fr)}
+  .slots{gap:7px}
+  .slot{min-width:78px;padding:16px 8px 6px}
+  .piece{padding:9px 13px;font-size:16px}
+  .game-card{padding:22px 16px}
+  .split3{grid-template-columns:1fr}
+  .qword{font-size:27px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand" onclick="goMap()">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(-24 12 12)"/>
+        </svg>
+      </div>
+      <span>词根星球<small>WORD ROOT PLANET</small></span>
+    </div>
+    <div class="top-right">
+      <button class="me-btn" id="meBtn">
+        <span class="me-av">李</span>
+        <span>我的</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ 主页 · 关卡链 ============ -->
+  <section class="view active" id="view-map">
+    <div class="home-head">
+      <div>
+        <span class="eyebrow"><i></i>四六级 · 词根拆词课</span>
+        <h1>跟着课程，<em>一关一关往前走</em></h1>
+        <p class="home-meta">第 <b id="chainNo">2</b> 关 / 共 37 关　·　已通关 <b id="chainDone">2</b> 关　·　今天学了 <b id="todayMin">23</b> 分钟</p>
+      </div>
+      <div class="home-actions">
+        <button class="action-card" id="btnQuery" style="flex:0 0 100%;justify-content:flex-start">
+          <span class="ac-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span>
+          查前缀后缀
+          <span class="badge">71</span>
+        </button>
+        <button class="action-card" id="btnReview">
+          <span class="ac-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.6 6.3"/><path d="M20 4v7h-7"/></svg></span>
+          复习
+          <span class="badge" id="dueBadge">15</span>
+        </button>
+        <button class="action-card" id="btnNotebook">
+          <span class="ac-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a2 2 0 0 1 2 2V21H7a2 2 0 0 1-2-2z"/><path d="M8 4.5v16M11 9h4"/></svg></span>
+          拆解本
+          <span class="badge" id="nbBadge">0</span>
+        </button>
+        <button class="action-card" id="btnOverview">
+          <span class="ac-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span>
+          总览
+        </button>
+      </div>
+    </div>
+
+    <div class="chain-card">
+      <div class="chain-top">
+        <span>课程进度链</span>
+        <span id="chainTip">左边是走过的，中间是现在，右边是下一关</span>
+      </div>
+      <div class="chain-vp" id="chainVp">
+        <div class="chain-track" id="chainTrack"></div>
+      </div>
+      <div class="chain-foot">
+        <span>已通关 <b id="chainDone2">2</b> / <b>37</b> 关</span>
+        <span class="pbar"><i id="progressBar" style="width:5%"></i></span>
+        <span id="chainHint">学完当前关，整条链会自动往左挪</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 主题 ============ -->
+  <section class="view" id="view-theme">
+    <div class="page-head">
+      <button class="back" onclick="goMap()" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div style="flex:1">
+        <h2 id="themeTitle">感知 · 看</h2>
+        <div class="tags" id="themeTags"></div>
+        <p class="sub" id="themeIntro"></p>
+      </div>
+    </div>
+    <div class="course-box">
+      <div class="course-box-top"><b>本主题 · 3 关</b><span>一关一关来，通关后自动解锁下一关</span></div>
+      <div class="lesson-chain" id="famGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ 家族 ============ -->
+  <section class="view" id="view-family">
+    <div class="page-head">
+      <button class="back" id="famBack" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div style="flex:1">
+        <h2 id="famTitle">spect / spec / spic · 看</h2>
+        <div class="tags"><span class="tag" id="famTag1">词根家族</span><span class="tag" id="famTag2">6 个单词</span></div>
+        <p class="sub" id="famNote"></p>
+      </div>
+    </div>
+    <div class="word-list" id="wordList"></div>
+    <div class="fam-actions">
+      <button class="btn btn-primary" id="famPlay">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+        开始拆词
+      </button>
+      <button class="btn btn-ghost" onclick="goMap()">返回星球地图</button>
+    </div>
+  </section>
+
+  <!-- ============ 拆词游戏 ============ -->
+  <section class="view" id="view-game">
+    <div class="game-wrap">
+      <div class="game-top">
+        <button class="back" onclick="quitGame()" aria-label="退出">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="gbar"><i id="gameBar" style="width:0%"></i></div>
+        <div class="gcount" id="gameCount">1 / 5</div>
+      </div>
+      <div id="gameStage"></div>
+    </div>
+  </section>
+
+  <!-- ============ 查前缀后缀 ============ -->
+  <section class="view" id="view-query">
+    <div class="page-head">
+      <button class="back" onclick="goMap()" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div style="flex:1">
+        <h2>查前缀后缀</h2>
+        <div class="tags">
+          <span class="tag" id="qPreTag">前缀 36</span>
+          <span class="tag" id="qSufTag">后缀 20</span>
+          <span class="tag" id="qRootTag">词根 15</span>
+        </div>
+        <p class="sub">所有前后缀和词根，都从正在学的 37 关里自动抽出来——想知道某个偏旁藏在哪一课、串着哪些词，搜这里就够了。</p>
+      </div>
+    </div>
+    <div id="queryStage"></div>
+  </section>
+  <!-- ============ 复习 ============ -->
+  <section class="view" id="view-review">
+    <div class="page-head">
+      <button class="back" onclick="goMap()" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div style="flex:1">
+        <h2>今日复习 · 遗忘曲线</h2>
+        <div class="tags"><span class="tag">15 个到期单词</span><span class="tag">3 个等级</span></div>
+        <p class="sub">三级递进：先认词，再只听读音把词拆着拼回来，最后听写。全程不直接给单词，答错的词明天先回到第一级。</p>
+      </div>
+    </div>
+    <div id="reviewStage"></div>
+  </section>
+
+  <!-- ============ 拆解本 ============ -->
+  <section class="view" id="view-notebook">
+    <div class="page-head">
+      <button class="back" onclick="goMap()" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div style="flex:1">
+        <h2>生词拆解本</h2>
+        <div class="tags"><span class="tag">课程配套</span><span class="tag">先拆，再记</span></div>
+        <p class="sub">课上老师反复说：遇到生词先别查，先找认识的偏旁，自己拆、自己猜，再记录。这里不是词典，是你的拆词练习本。</p>
+      </div>
+    </div>
+    <div class="nb-intro">
+      <b>怎么用？</b>　阅读时遇到生词 → 挑出你认识的词根填进来 → 点验证，系统会告诉你这个偏旁属于哪个家族 → 猜整词意思，猜错也记一笔。拆得多了，见到生词就能自己猜个八九不离十。
+    </div>
+    <div class="nb-grid">
+      <div class="card">
+        <h3>拆一个新词</h3>
+        <p class="hint">例如 conspicuous → con-（共同）+ spic（看）+ -uous，共同的都能看到 → 显眼的。</p>
+        <div class="field">
+          <label>生词</label>
+          <input class="input" id="nbWord" placeholder="输入你在阅读里遇到的生词">
+        </div>
+        <div class="field">
+          <label>你的拆解（可只填你认出的部分）</label>
+          <div class="split3">
+            <input class="input" id="nbPre" placeholder="前缀">
+            <input class="input" id="nbRoot" placeholder="词根">
+            <input class="input" id="nbSuf" placeholder="后缀">
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm" id="nbCheck" style="width:100%;justify-content:center">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+          验证我的拆解
+        </button>
+        <div class="nb-fb" id="nbFeedback"></div>
+      </div>
+      <div class="card">
+        <h3>我的拆解记录 <span style="font-size:12px;color:#8ea3bb;font-weight:400" id="nbCount"></span></h3>
+        <p class="hint">拆错的也算数——复盘时会记得更牢。</p>
+        <div class="nb-list" id="nbList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 我的 ============ -->
+  <section class="view" id="view-profile">
+    <div class="page-head" style="margin-bottom:14px">
+      <button class="back" onclick="goMap()" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div style="flex:1">
+        <h2>我的学习</h2>
+        <p class="sub">课程进度按「能拆对」计算，而不是「看过」；学完一关，关卡链会自动往前一格。</p>
+      </div>
+    </div>
+    <div class="profile-head">
+      <div class="avatar">李</div>
+      <div style="flex:1">
+        <div class="pname">李同学 · 备考 12 月</div>
+        <div class="pdesc" id="pdesc">已坚持 6 天，掌握了 5 个词根家族</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btnGuideAgain">重看导学课</button>
+    </div>
+    <div class="pstats">
+      <div class="pstat"><span>已学单词</span><b id="ps1">0<small>词</small></b></div>
+      <div class="pstat"><span>掌握词根</span><b id="ps2">0<small>个</small></b></div>
+      <div class="pstat"><span>连续学习</span><b id="ps3">6<small>天</small></b></div>
+      <div class="pstat"><span>复习正确率</span><b id="ps4">86<small>%</small></b></div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <h3>本周学习量</h3>
+      <p class="hint">每组拆词游戏完成记 1 次，听写正确记 2 次。</p>
+      <div class="chart">
+        <div class="col"><i style="height:42%"></i><span>周一</span></div>
+        <div class="col"><i style="height:68%"></i><span>周二</span></div>
+        <div class="col"><i style="height:34%"></i><span>周三</span></div>
+        <div class="col"><i style="height:82%"></i><span>周四</span></div>
+        <div class="col"><i style="height:56%"></i><span>周五</span></div>
+        <div class="col"><i style="height:92%"></i><span>周六</span></div>
+        <div class="col"><i style="height:74%"></i><span>周日</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>设置</h3>
+      <div class="setting">
+        <div><div class="st">每日复习提醒</div><div class="sd">每天晚上 20:00 提醒今天到期的单词</div></div>
+        <button class="switch on" id="swRemind" aria-label="复习提醒"></button>
+      </div>
+      <div class="setting">
+        <div><div class="st">演示模式：全部通关</div><div class="sd">把 36 关标记为已完成，方便直接看后面的课时</div></div>
+        <button class="btn btn-soft btn-sm" id="btnUnlockAll">全部通关</button>
+      </div>
+      <div class="setting">
+        <div><div class="st">重置学习数据</div><div class="sd">清空进度、拆解本与复习记录，回到第 1 关导学</div></div>
+        <button class="btn btn-ghost btn-sm" id="btnReset">重置</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- 导学课 -->
+<div class="overlay" id="guideOverlay">
+  <div class="guide">
+    <button class="gclose" id="guideClose" aria-label="关闭">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div id="guideBody"></div>
+    <div class="gfoot">
+      <div class="dots" id="guideDots"></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost btn-sm" id="guidePrev">上一步</button>
+        <button class="btn btn-primary btn-sm" id="guideNext">下一步</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="levelOverlay">
+  <div class="lm" id="levelBody"></div>
+</div>
+
+<div class="overlay" id="overviewOverlay">
+  <div class="ov" id="overviewBody"></div>
+</div>
+
+<div id="toast"></div>
+<script>
+/* ============ 图标 ============ */
+const ICONS = {
+  eye: '<circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/>',
+  speak: '<path d="M4 9.5h3l5-4v13l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>',
+  ear: '<path d="M6 9.5a6 6 0 1 1 12 0c0 3-2 4-3 5s-1 1.7-1 2.8A3.2 3.2 0 0 1 8.6 19"/>',
+  search: '<circle cx="11" cy="11" r="6"/><path d="m20 20-3.6-3.6"/>',
+  scale: '<path d="M12 3v18M5.5 7h13M7.5 7 4.5 13h6zM16.5 7l-3 6h6z"/>',
+  shield: '<path d="M12 3l7 3v6c0 4-3 6.5-7 9-4-2.5-7-5-7-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  heart: '<path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/>',
+  walk: '<circle cx="13" cy="4.6" r="1.9"/><path d="m10 21 2-6-2-3 1-4 3 3 3 1M12 15l-3 6"/>',
+  hand: '<path d="M8 12V6a2 2 0 1 1 4 0v5M12 11V5a2 2 0 1 1 4 0v6M16 11V7a2 2 0 1 1 4 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6v-2"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.6 2.6M15.4 15.4 18 18M18 6l-2.6 2.6M8.6 15.4 6 18"/><circle cx="12" cy="12" r="2.4"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/>',
+  play: '<path d="M8 5.5v13l11-6.5-11-6.5Z"/>',
+  back: '<path d="m15 18-6-6 6-6"/>',
+  check: '<path d="m5 13 4 4L19 7"/>',
+  lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>'
+};
+
+/* ============ 主题与词根家族（数据取自课程结构，Demo 节选） ============ */
+const THEMES = [
+  {
+    id: 'look', no: '01', name: '感知 · 看', icon: 'eye', g1: '#6ea8ff', g2: '#1e4fd8',
+    tags: ['感知', '第一课', '最高频'],
+    intro: '看，是人认识世界的第一扇窗。三条词根——spect、vis、scop 都表示「看」，却能串出三十多个四六级高频词。',
+    fams: [
+      {
+        root: 'spect / spec / spic', mean: '看',
+        note: 'e ↔ i 元音通假，c ↔ ct 辅音通假：长得不一样，意思都是「看」。',
+        words: [
+          { w: 'inspect', ph: '/ɪnˈspekt/', m: '检查', p: [['in-', 'pre', '往里'], ['spect', 'root', '看']], logic: '往里看 → 检查', ex: 'The officer inspected our passports at the gate.' },
+          { w: 'expect', ph: '/ɪkˈspekt/', m: '期待', p: [['ex-', 'pre', '向外'], ['spect', 'root', '看']], logic: '往外看、盼着 → 期待', ex: 'We expect to finish the project by Friday.' },
+          { w: 'respect', ph: '/rɪˈspekt/', m: '尊重', p: [['re-', 'pre', '反复'], ['spect', 'root', '看']], logic: '反复看、放在眼里 → 尊重', ex: 'Students respect her for her patience.' },
+          { w: 'prospect', ph: '/ˈprɒspekt/', m: '前景', p: [['pro-', 'pre', '向前'], ['spect', 'root', '看']], logic: '向前看到的景象 → 前景', ex: 'The prospect of a long holiday excited everyone.' },
+          { w: 'spectator', ph: '/spekˈteɪtə/', m: '观众', p: [['spect', 'root', '看'], ['-ator', 'suf', '人']], logic: '看的人 → 观众', ex: 'Thousands of spectators filled the stadium.' },
+          { w: 'conspicuous', ph: '/kənˈspɪkjuəs/', m: '显眼的', p: [['con-', 'pre', '共同'], ['spic', 'root', '看'], ['-uous', 'suf', '形容词']], logic: '大家共同都能看到 → 显眼的', ex: 'The red coat made her conspicuous in the crowd.' }
+        ]
+      },
+      {
+        root: 'vis / vid', mean: '看',
+        note: 'vis 与 vid 同源，d ↔ s 辅音通假；video、visa 都藏着它。',
+        words: [
+          { w: 'visible', ph: '/ˈvɪzəbl/', m: '可见的', p: [['vis', 'root', '看'], ['-ible', 'suf', '能……的']], logic: '能被看见的 → 可见的', ex: 'The stars are clearly visible tonight.' },
+          { w: 'vision', ph: '/ˈvɪʒn/', m: '视力；远见', p: [['vis', 'root', '看'], ['-ion', 'suf', '名词']], logic: '看的能力 → 视力 → 远见', ex: 'She has a clear vision of the future.' },
+          { w: 'revise', ph: '/rɪˈvaɪz/', m: '修订；复习', p: [['re-', 'pre', '再'], ['vis', 'root', '看']], logic: '再看一遍 → 修订、复习', ex: 'I need to revise my essay before Friday.' },
+          { w: 'provide', ph: '/prəˈvaɪd/', m: '提供', p: [['pro-', 'pre', '提前'], ['vid', 'root', '看']], logic: '提前看到需求 → 预先备好 → 提供', ex: 'The school provides free lunch for students.' }
+        ]
+      },
+      {
+        root: 'scop', mean: '看（工具 / 范围）',
+        note: 'scop 来自希腊语「看」，多用在看世界的仪器上：telescope、microscope。',
+        words: [
+          { w: 'telescope', ph: '/ˈtelɪskəʊp/', m: '望远镜', p: [['tele-', 'pre', '远'], ['scop', 'root', '看'], ['-e', 'suf', '空气字母']], logic: '看远处的仪器 → 望远镜', ex: 'We watched the moon through a telescope.' },
+          { w: 'microscope', ph: '/ˈmaɪkrəskəʊp/', m: '显微镜', p: [['micro-', 'pre', '微小'], ['scop', 'root', '看'], ['-e', 'suf', '空气字母']], logic: '看微小东西的仪器 → 显微镜', ex: 'Cells can be seen under a microscope.' },
+          { w: 'scope', ph: '/skəʊp/', m: '范围', p: [['scop', 'root', '看'], ['-e', 'suf', '空气字母']], logic: '眼睛能看到的范围 → 范围', ex: 'This question is beyond the scope of our class.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'speak', no: '02', name: '感知 · 说', icon: 'speak', g1: '#7dd3fc', g2: '#0369a1',
+    tags: ['感知', '表达'],
+    intro: '看是往里收信息，说是往外发信息。dict 说、claim 喊、nounce 报告——说这条线上，家族特别多。',
+    fams: [
+      {
+        root: 'dict / dic', mean: '说',
+        note: 'c ↔ ct 辅音通假，所以 dict 和 dic 是一家；dictionary 里就藏着它。',
+        words: [
+          { w: 'predict', ph: '/prɪˈdɪkt/', m: '预测', p: [['pre-', 'pre', '提前'], ['dict', 'root', '说']], logic: '提前说 → 预测', ex: 'It is hard to predict what will happen next.' },
+          { w: 'dictate', ph: '/dɪkˈteɪt/', m: '口述；命令', p: [['dict', 'root', '说'], ['-ate', 'suf', '动词']], logic: '说给别人记 → 口述；说了要执行 → 命令', ex: 'The teacher dictated a short passage to us.' },
+          { w: 'dictionary', ph: '/ˈdɪkʃənri/', m: '词典', p: [['dict', 'root', '说'], ['-ion', 'suf', '名词'], ['-ary', 'suf', '东西']], logic: '把词怎么说都告诉你的东西 → 词典', ex: 'Look the word up in your dictionary.' }
+        ]
+      },
+      {
+        root: 'claim / clam', mean: '喊',
+        note: 'ai ↔ a 元音通假，claim 和 clam 都表示大声喊出来。',
+        words: [
+          { w: 'exclaim', ph: '/ɪkˈskleɪm/', m: '惊叫', p: [['ex-', 'pre', '向外'], ['claim', 'root', '喊']], logic: '往外喊出来 → 惊叫', ex: 'She exclaimed in surprise when she saw the gift.' },
+          { w: 'proclaim', ph: '/prəˈkleɪm/', m: '宣布', p: [['pro-', 'pre', '向前'], ['claim', 'root', '喊']], logic: '当着大家往前喊 → 宣布', ex: 'The government proclaimed a new holiday.' },
+          { w: 'claim', ph: '/kleɪm/', m: '声称；索赔', p: [['claim', 'root', '喊']], logic: '喊出来说自己有 → 声称、索赔', ex: 'He claims that he saw the whole accident.' }
+        ]
+      },
+      {
+        root: 'nounce', mean: '报告、通告',
+        note: 'nounce 就是「把消息报出来」，announce、pronounce 都是它。',
+        words: [
+          { w: 'announce', ph: '/əˈnaʊns/', m: '宣布', p: [['an-', 'pre', '朝向'], ['nounce', 'root', '报告']], logic: '朝大家报告 → 宣布', ex: 'They announced the winner at the end of the show.' },
+          { w: 'pronounce', ph: '/prəˈnaʊns/', m: '发音；宣称', p: [['pro-', 'pre', '向前'], ['nounce', 'root', '报告']], logic: '往前把音报出来 → 发音', ex: 'How do you pronounce this word?' },
+          { w: 'denounce', ph: '/dɪˈnaʊns/', m: '谴责', p: [['de-', 'pre', '向下'], ['nounce', 'root', '报告']], logic: '往下报、公开点名 → 谴责', ex: 'The report denounced the waste of public money.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'listen', no: '03', name: '感知 · 听与光', icon: 'ear', g1: '#a78bfa', g2: '#4338ca',
+    tags: ['感知', '声音', '光'],
+    intro: '耳朵和眼睛一样，是接收世界的天线。aud 听、lumin 光、radi 射线——这一组词，考试里几乎年年出现。',
+    fams: [
+      {
+        root: 'aud / audi', mean: '听',
+        note: 'audit 也是它的变形：听 → 听取账目 → 审计。',
+        words: [
+          { w: 'audience', ph: '/ˈɔːdiəns/', m: '听众；观众', p: [['audi', 'root', '听'], ['-ence', 'suf', '人']], logic: '听的人 → 听众', ex: 'The audience clapped for a long time.' },
+          { w: 'audio', ph: '/ˈɔːdiəʊ/', m: '音频的', p: [['audi', 'root', '听'], ['-o', 'suf', '形容词']], logic: '跟听有关的 → 音频的', ex: 'The audio quality of this video is poor.' },
+          { w: 'audition', ph: '/ɔːˈdɪʃn/', m: '试镜；试听', p: [['audit', 'root', '听'], ['-ion', 'suf', '名词']], logic: '让人听一听 → 试音、试镜', ex: 'She got the role after her first audition.' }
+        ]
+      },
+      {
+        root: 'lumin / luc', mean: '光',
+        note: 'lumin 与 luc 同源，m ↔ c 在这里是历史拼写差异，意思都是光。',
+        words: [
+          { w: 'illuminate', ph: '/ɪˈluːmɪneɪt/', m: '照亮；阐明', p: [['il-', 'pre', '使'], ['lumin', 'root', '光'], ['-ate', 'suf', '动词']], logic: '使有光 → 照亮 → 阐明', ex: 'The lamps illuminate the whole square.' },
+          { w: 'luminous', ph: '/ˈluːmɪnəs/', m: '发光的', p: [['lumin', 'root', '光'], ['-ous', 'suf', '充满……的']], logic: '充满光的 → 发光的', ex: 'The watch has luminous hands for the night.' },
+          { w: 'lucid', ph: '/ˈluːsɪd/', m: '清晰的', p: [['luc', 'root', '光'], ['-id', 'suf', '形容词']], logic: '像光一样透亮 → 清晰的', ex: 'Her explanation was clear and lucid.' }
+        ]
+      },
+      {
+        root: 'radi', mean: '光线、射线',
+        note: 'radi 就是光线；radio 原意是「用射线传播」。',
+        words: [
+          { w: 'radiate', ph: '/ˈreɪdieɪt/', m: '散发；辐射', p: [['radi', 'root', '光线'], ['-ate', 'suf', '动词']], logic: '像光线一样往外发 → 散发、辐射', ex: 'The heater radiates warmth across the room.' },
+          { w: 'radiation', ph: '/ˌreɪdiˈeɪʃn/', m: '辐射', p: [['radi', 'root', '射线'], ['-ation', 'suf', '名词']], logic: '射线散出去这件事 → 辐射', ex: 'The workers wear suits to protect against radiation.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'seek', no: '04', name: '认知 · 求知', icon: 'search', g1: '#5eead4', g2: '#0f766e',
+    tags: ['认知', '求知', '探问'],
+    intro: '脑子拿到信息后，第一件事是「找答案」。quest / quir 是寻求，pet 是追求——问问题、要东西、争机会，都是它们。',
+    fams: [
+      {
+        root: 'quest / quir', mean: '寻求、问',
+        note: 'quest 与 quir 元音通假；question 是「寻求答案」，require 是「反复寻求」。',
+        words: [
+          { w: 'question', ph: '/ˈkwestʃən/', m: '问题；质疑', p: [['quest', 'root', '寻求'], ['-ion', 'suf', '名词']], logic: '去寻求答案 → 问题', ex: 'She asked a very good question in class.' },
+          { w: 'require', ph: '/rɪˈkwaɪə/', m: '需要；要求', p: [['re-', 'pre', '反复'], ['quire', 'root', '寻求']], logic: '反复寻求 → 需要、要求', ex: 'This job requires patience and good English.' },
+          { w: 'acquire', ph: '/əˈkwaɪə/', m: '获得；习得', p: [['ac-', 'pre', '朝向'], ['quire', 'root', '寻求']], logic: '朝着目标寻求 → 获得', ex: 'Children acquire language very quickly.' },
+          { w: 'inquire', ph: '/ɪnˈkwaɪə/', m: '询问', p: [['in-', 'pre', '往里'], ['quire', 'root', '寻求']], logic: '往里追问 → 询问', ex: 'He inquired about the price of the tickets.' }
+        ]
+      },
+      {
+        root: 'pet', mean: '追求、争取',
+        note: 'pet 是「朝某个目标奔过去」，compete 是共同追求同一目标。',
+        words: [
+          { w: 'compete', ph: '/kəmˈpiːt/', m: '竞争', p: [['com-', 'pre', '共同'], ['pet', 'root', '追求']], logic: '共同追求同一个目标 → 竞争', ex: 'Ten teams will compete for the cup.' },
+          { w: 'appetite', ph: '/ˈæpɪtaɪt/', m: '食欲；欲望', p: [['ap-', 'pre', '朝向'], ['pet', 'root', '追求'], ['-ite', 'suf', '名词']], logic: '身体朝食物扑过去 → 食欲', ex: 'The long walk gave me a good appetite.' },
+          { w: 'petition', ph: '/pəˈtɪʃn/', m: '请愿；请愿书', p: [['pet', 'root', '追求'], ['-ition', 'suf', '名词']], logic: '反复去争取 → 请愿', ex: 'Students signed a petition to change the rule.' }
+        ]
+      },
+      {
+        root: 'sci', mean: '知道、知识',
+        note: 'sci 是「知道」：science 是知识，conscious 是心里知道，conscience 是共同知道的良心。',
+        words: [
+          { w: 'science', ph: '/ˈsaɪəns/', m: '科学', p: [['sci', 'root', '知道'], ['-ence', 'suf', '名词']], logic: '关于世界的知识 → 科学', ex: 'Science explains many natural phenomena.' },
+          { w: 'conscious', ph: '/ˈkɒnʃəs/', m: '有意识的', p: [['con-', 'pre', '完全'], ['sci', 'root', '知道'], ['-ous', 'suf', '形容词']], logic: '心里完全知道 → 有意识的', ex: 'She was conscious of every step she took.' },
+          { w: 'conscience', ph: '/ˈkɒnʃəns/', m: '良心', p: [['con-', 'pre', '共同'], ['sci', 'root', '知道'], ['-ence', 'suf', '名词']], logic: '心里共同知道的那把尺 → 良心', ex: 'His conscience would not let him lie.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'judge', no: '05', name: '认知 · 判断', icon: 'scale', g1: '#fca5a5', g2: '#b91c1c',
+    tags: ['认知', '判断', '证明'],
+    intro: '想明白之后，人要下判断。jud 判断、crit 分辨、prob 检验——这三组词是阅读和写作里的常客。',
+    fams: [
+      {
+        root: 'jud / jur', mean: '判断、法律',
+        note: 'jud 与 jur 元音通假，judge 是判断的人，jury 是判断的一群人。',
+        words: [
+          { w: 'judge', ph: '/dʒʌdʒ/', m: '判断；法官', p: [['jud', 'root', '判断'], ['-ge', 'suf', '人']], logic: '做判断的人 → 法官；判断', ex: 'Do not judge a book by its cover.' },
+          { w: 'judgment', ph: '/ˈdʒʌdʒmənt/', m: '判断力', p: [['judg', 'root', '判断'], ['-ment', 'suf', '名词']], logic: '判断这件事 → 判断力', ex: 'She showed good judgment under pressure.' },
+          { w: 'prejudice', ph: '/ˈpredʒudɪs/', m: '偏见', p: [['pre-', 'pre', '提前'], ['jud', 'root', '判断'], ['-ice', 'suf', '名词']], logic: '提前下判断 → 偏见', ex: 'We should treat people without prejudice.' }
+        ]
+      },
+      {
+        root: 'crit / cris', mean: '分辨、判断',
+        note: 'crit 原意是「分开、分辨」，能分辨的人才会批判，能分辨的时刻才叫危机。',
+        words: [
+          { w: 'critical', ph: '/ˈkrɪtɪkl/', m: '批判的；关键的', p: [['crit', 'root', '判断'], ['-ical', 'suf', '形容词']], logic: '会分辨的 → 批判的；决定走向的 → 关键的', ex: 'This is a critical moment for the team.' },
+          { w: 'crisis', ph: '/ˈkraɪsɪs/', m: '危机', p: [['cris', 'root', '分辨'], ['-is', 'suf', '名词']], logic: '必须做出判断的关头 → 危机', ex: 'The country is facing an energy crisis.' },
+          { w: 'criterion', ph: '/kraɪˈtɪəriən/', m: '标准', p: [['crit', 'root', '判断'], ['-erion', 'suf', '名词']], logic: '用来判断的尺子 → 标准', ex: 'Price is not the only criterion for choosing a school.' }
+        ]
+      },
+      {
+        root: 'prob / prov', mean: '检验、证明',
+        note: 'prob 与 prov 辅音通假，本质都是「试一试，看是不是真的」。',
+        words: [
+          { w: 'prove', ph: '/pruːv/', m: '证明', p: [['prov', 'root', '检验'], ['-e', 'suf', '空气字母']], logic: '检验过 → 证明', ex: 'Can you prove that you were at home last night?' },
+          { w: 'approve', ph: '/əˈpruːv/', m: '批准；赞成', p: [['ap-', 'pre', '朝向'], ['prove', 'root', '检验']], logic: '检验后点头 → 批准', ex: 'The manager approved our plan.' },
+          { w: 'probable', ph: '/ˈprɒbəbl/', m: '很可能的', p: [['prob', 'root', '检验'], ['-able', 'suf', '能……的']], logic: '经得起检验的 → 很可能的', ex: 'It is probable that it will rain tomorrow.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'truth', no: '06', name: '认知 · 真假', icon: 'shield', g1: '#93c5fd', g2: '#1e40af',
+    tags: ['认知', '相信', '确定'],
+    intro: '判断之后要决定信什么。cred 相信、fid 信任、cert 确定——三个家族，撑起「真假与信念」这一整块。',
+    fams: [
+      {
+        root: 'cred', mean: '相信',
+        note: 'credit 原意是「别人相信你」，所以能赊账、能算学分。',
+        words: [
+          { w: 'credit', ph: '/ˈkredɪt/', m: '信用；学分', p: [['cred', 'root', '相信'], ['-it', 'suf', '名词']], logic: '别人相信你 → 信用', ex: 'He bought the car on credit.' },
+          { w: 'incredible', ph: '/ɪnˈkredəbl/', m: '难以置信的', p: [['in-', 'pre', '不'], ['cred', 'root', '相信'], ['-ible', 'suf', '能……的']], logic: '不能被相信的 → 难以置信的', ex: 'The view from the top was incredible.' },
+          { w: 'credential', ph: '/krəˈdenʃl/', m: '资格证书', p: [['cred', 'root', '相信'], ['-ential', 'suf', '名词']], logic: '让人相信你的东西 → 资格证书', ex: 'Please bring your credentials to the interview.' }
+        ]
+      },
+      {
+        root: 'fid', mean: '信任',
+        note: 'fid 和 faith 同源；confident 就是「完全相信自己」。',
+        words: [
+          { w: 'confident', ph: '/ˈkɒnfɪdənt/', m: '自信的', p: [['con-', 'pre', '完全'], ['fid', 'root', '相信'], ['-ent', 'suf', '形容词']], logic: '完全相信自己 → 自信的', ex: 'She is confident about the coming exam.' },
+          { w: 'confide', ph: '/kənˈfaɪd/', m: '倾诉；信赖', p: [['con-', 'pre', '完全'], ['fid', 'root', '相信']], logic: '完全相信对方 → 倾诉', ex: 'He confided his worries to his best friend.' },
+          { w: 'fidelity', ph: '/fɪˈdeləti/', m: '忠诚', p: [['fid', 'root', '信任'], ['-elity', 'suf', '名词']], logic: '值得信任的状态 → 忠诚', ex: 'The dog showed great fidelity to its owner.' }
+        ]
+      },
+      {
+        root: 'cert', mean: '确定',
+        note: 'cert 是「已经确定」，certain 确定，certify 使确定。',
+        words: [
+          { w: 'certain', ph: '/ˈsɜːtn/', m: '确定的', p: [['cert', 'root', '确定'], ['-ain', 'suf', '形容词']], logic: '已经确定 → 确定的', ex: 'I am certain that I locked the door.' },
+          { w: 'certificate', ph: '/səˈtɪfɪkət/', m: '证书', p: [['cert', 'root', '确定'], ['-ific', 'suf', '使……'], ['-ate', 'suf', '名词']], logic: '使事情确定下来的纸 → 证书', ex: 'She received a certificate after the course.' },
+          { w: 'certify', ph: '/ˈsɜːtɪfaɪ/', m: '证明；认证', p: [['cert', 'root', '确定'], ['-ify', 'suf', '使……']], logic: '使确定 → 认证', ex: 'The doctor certified that he was fit to work.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'emotion', no: '07', name: '情绪 · 心', icon: 'heart', g1: '#fda4af', g2: '#9f1239',
+    tags: ['情绪', '感受'],
+    intro: '离自己最近的一圈，是喜怒哀乐。grat 感谢、path 感受、terr 恐吓——情绪词不靠死背，靠那个画面。',
+    fams: [
+      {
+        root: 'grat / grac', mean: '感谢、喜悦',
+        note: 'grat 是「让人高兴、感谢」，congratulate 就是大家一起高兴。',
+        words: [
+          { w: 'grateful', ph: '/ˈɡreɪtfl/', m: '感激的', p: [['grat', 'root', '感谢'], ['-ful', 'suf', '充满……的']], logic: '心里充满感谢 → 感激的', ex: 'I am grateful for your help.' },
+          { w: 'gratitude', ph: '/ˈɡrætɪtjuːd/', m: '感激', p: [['grat', 'root', '感谢'], ['-itude', 'suf', '名词']], logic: '感谢这种心情 → 感激', ex: 'She wrote a letter to express her gratitude.' },
+          { w: 'congratulate', ph: '/kənˈɡrætʃuleɪt/', m: '祝贺', p: [['con-', 'pre', '共同'], ['grat', 'root', '高兴'], ['-ulate', 'suf', '动词']], logic: '大家一起为你高兴 → 祝贺', ex: 'We congratulated him on passing the exam.' }
+        ]
+      },
+      {
+        root: 'path / pass', mean: '感受、承受',
+        note: 'path 是感受，pass 是承受；sym- 是共同，所以 sympathy 是共同感受。',
+        words: [
+          { w: 'sympathy', ph: '/ˈsɪmpəθi/', m: '同情', p: [['sym-', 'pre', '共同'], ['path', 'root', '感受'], ['-y', 'suf', '名词']], logic: '共同感受你的难过 → 同情', ex: 'She felt great sympathy for the lost child.' },
+          { w: 'passion', ph: '/ˈpæʃn/', m: '激情', p: [['pass', 'root', '感受'], ['-ion', 'suf', '名词']], logic: '感受强烈到极点 → 激情', ex: 'He plays the piano with great passion.' },
+          { w: 'patient', ph: '/ˈpeɪʃnt/', m: '有耐心的', p: [['pat', 'root', '承受'], ['-ient', 'suf', '形容词']], logic: '能承受得住 → 有耐心的', ex: 'Be patient; the results will come soon.' }
+        ]
+      },
+      {
+        root: 'terr', mean: '恐吓、土地',
+        note: 'terr 有两个方向：terrify 是恐吓，territory 是土地，靠上下文分辨。',
+        words: [
+          { w: 'terrify', ph: '/ˈterɪfaɪ/', m: '使恐惧', p: [['terr', 'root', '恐吓'], ['-ify', 'suf', '使……']], logic: '使人害怕 → 使恐惧', ex: 'The storm terrified the little girl.' },
+          { w: 'terror', ph: '/ˈterə/', m: '恐怖', p: [['terr', 'root', '恐吓'], ['-or', 'suf', '名词']], logic: '被吓到的状态 → 恐怖', ex: 'The city lived in terror during the war.' },
+          { w: 'terrible', ph: '/ˈterəbl/', m: '可怕的', p: [['terr', 'root', '恐吓'], ['-ible', 'suf', '能……的']], logic: '能吓到人的 → 可怕的', ex: 'The traffic was terrible this morning.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'move', no: '08', name: '移动 · 动与走', icon: 'walk', g1: '#86efac', g2: '#15803d',
+    tags: ['移动', '动作'],
+    intro: '从内心走到外部世界，第一个动作是「动」。mot 动、ped 脚、gress 走——几百个移动词，一条线串下来。',
+    fams: [
+      {
+        root: 'mot / mov', mean: '动',
+        note: 'mot 与 mov 辅音通假；promote 往前动，remove 往回动。',
+        words: [
+          { w: 'motion', ph: '/ˈməʊʃn/', m: '运动', p: [['mot', 'root', '动'], ['-ion', 'suf', '名词']], logic: '动这件事 → 运动', ex: 'The motion of the boat made me sleepy.' },
+          { w: 'promote', ph: '/prəˈməʊt/', m: '促进；晋升', p: [['pro-', 'pre', '向前'], ['mot', 'root', '动']], logic: '往前推动 → 促进、晋升', ex: 'The program promotes healthy eating.' },
+          { w: 'remove', ph: '/rɪˈmuːv/', m: '移除', p: [['re-', 'pre', '往回'], ['mov', 'root', '动']], logic: '往回挪走 → 移除', ex: 'Please remove your shoes before entering.' },
+          { w: 'emotion', ph: '/ɪˈməʊʃn/', m: '情绪', p: [['e-', 'pre', '向外'], ['mot', 'root', '动'], ['-ion', 'suf', '名词']], logic: '心里往外动 → 情绪', ex: 'Her voice was full of emotion.' }
+        ]
+      },
+      {
+        root: 'ped / pod / pus', mean: '脚',
+        note: 'foot 与 ped 通假：f ↔ p、oo ↔ e、t ↔ d；ped 的兄弟还有 pod、pus。',
+        words: [
+          { w: 'pedal', ph: '/ˈpedl/', m: '踏板；踩踏板', p: [['ped', 'root', '脚'], ['-al', 'suf', '名词']], logic: '脚踩的东西 → 踏板', ex: 'She pedaled the bike up the hill.' },
+          { w: 'tripod', ph: '/ˈtraɪpɒd/', m: '三脚架', p: [['tri-', 'pre', '三'], ['pod', 'root', '脚']], logic: '三只脚 → 三脚架', ex: 'He set the camera on a tripod.' },
+          { w: 'octopus', ph: '/ˈɒktəpəs/', m: '章鱼', p: [['octo-', 'pre', '八'], ['pus', 'root', '脚']], logic: '八只脚 → 章鱼', ex: 'An octopus can change its color quickly.' }
+        ]
+      },
+      {
+        root: 'grad / gress', mean: '走、步',
+        note: 'grad 与 gress 同源，都是「迈步」；progress 是往前迈。',
+        words: [
+          { w: 'graduate', ph: '/ˈɡrædʒueɪt/', m: '毕业', p: [['grad', 'root', '走、步'], ['-uate', 'suf', '动词']], logic: '走完一段学业 → 毕业', ex: 'She will graduate from college next June.' },
+          { w: 'progress', ph: '/ˈprəʊɡres/', m: '进步', p: [['pro-', 'pre', '向前'], ['gress', 'root', '走']], logic: '往前走 → 进步', ex: 'You have made great progress this term.' },
+          { w: 'aggressive', ph: '/əˈɡresɪv/', m: '有攻击性的', p: [['ag-', 'pre', '朝向'], ['gress', 'root', '走'], ['-ive', 'suf', '形容词']], logic: '朝着别人逼过去 → 有攻击性的', ex: 'The dog became aggressive when strangers came.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'hold', no: '09', name: '拿放 · 手与持', icon: 'hand', g1: '#fcd34d', g2: '#b45309',
+    tags: ['拿放', '动作', '高频'],
+    intro: '手是人和世界打交道最直接的工具。cap 拿、port 搬、fer 带——三个家族，撑起一大片四六级动词。',
+    fams: [
+      {
+        root: 'cap / cept / ceive', mean: '拿、抓',
+        note: 'cap、cept、ceive 是同一家的三副面孔，元音通假 p ↔ v。',
+        words: [
+          { w: 'accept', ph: '/əkˈsept/', m: '接受', p: [['ac-', 'pre', '朝向'], ['cept', 'root', '拿']], logic: '朝自己这边拿过来 → 接受', ex: 'She accepted the invitation happily.' },
+          { w: 'receive', ph: '/rɪˈsiːv/', m: '收到', p: [['re-', 'pre', '回'], ['ceive', 'root', '拿']], logic: '往回拿到手 → 收到', ex: 'I received your email this morning.' },
+          { w: 'capture', ph: '/ˈkæptʃə/', m: '捕获；捕捉', p: [['capt', 'root', '抓'], ['-ure', 'suf', '名词/动词']], logic: '抓住 → 捕获', ex: 'The photo captures the beauty of the lake.' }
+        ]
+      },
+      {
+        root: 'port', mean: '搬运、港口',
+        note: 'port 既是「搬」，也是「港口」——港口就是搬货的地方。',
+        words: [
+          { w: 'import', ph: '/ɪmˈpɔːt/', m: '进口', p: [['im-', 'pre', '往里'], ['port', 'root', '搬运']], logic: '往国内搬 → 进口', ex: 'China imports a large amount of soybeans.' },
+          { w: 'export', ph: '/ɪkˈspɔːt/', m: '出口', p: [['ex-', 'pre', '向外'], ['port', 'root', '搬运']], logic: '往外搬 → 出口', ex: 'The company exports machines to Europe.' },
+          { w: 'portable', ph: '/ˈpɔːtəbl/', m: '便携的', p: [['port', 'root', '搬运'], ['-able', 'suf', '能……的']], logic: '能搬着走的 → 便携的', ex: 'This portable speaker fits in my bag.' }
+        ]
+      },
+      {
+        root: 'fer', mean: '带、拿',
+        note: 'fer 是「带着走」，transfer 跨过去带，prefer 往前带 → 更偏爱。',
+        words: [
+          { w: 'transfer', ph: '/trænsˈfɜː/', m: '转移；换乘', p: [['trans-', 'pre', '跨越'], ['fer', 'root', '带']], logic: '跨过去带 → 转移、换乘', ex: 'You need to transfer at the next station.' },
+          { w: 'prefer', ph: '/prɪˈfɜː/', m: '更喜欢', p: [['pre-', 'pre', '在前'], ['fer', 'root', '带']], logic: '把它带到前面 → 更喜欢', ex: 'I prefer tea to coffee in the morning.' },
+          { w: 'offer', ph: '/ˈɒfə/', m: '提供；主动提出', p: [['of-', 'pre', '向前'], ['fer', 'root', '带']], logic: '主动往前递上 → 提供', ex: 'They offered us a seat by the window.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'change', no: '10', name: '变化 · 生与破', icon: 'spark', g1: '#f0abfc', g2: '#7e22ce',
+    tags: ['变化', '组合'],
+    intro: '事物之间怎么组合、怎么变化？form 形状、struct 建造、rupt 断裂——一组词讲清「生」与「破」。',
+    fams: [
+      {
+        root: 'form', mean: '形状、形成',
+        note: 'form 是形状；transform 换形状，reform 再成形，uniform 只有一个形状。',
+        words: [
+          { w: 'transform', ph: '/trænsˈfɔːm/', m: '转变', p: [['trans-', 'pre', '跨越'], ['form', 'root', '形状']], logic: '跨过原来的形状 → 转变', ex: 'The Internet has transformed the way we learn.' },
+          { w: 'reform', ph: '/rɪˈfɔːm/', m: '改革', p: [['re-', 'pre', '再'], ['form', 'root', '形状']], logic: '重新塑形 → 改革', ex: 'The school reformed its exam system.' },
+          { w: 'uniform', ph: '/ˈjuːnɪfɔːm/', m: '制服；统一的', p: [['uni-', 'pre', '一'], ['form', 'root', '形状']], logic: '只有一种形状 → 统一的、制服', ex: 'All students wear the same uniform.' }
+        ]
+      },
+      {
+        root: 'struct', mean: '建造、堆放',
+        note: 'struct 是「一层层堆起来」，construct 一起堆，instruct 往脑子里堆。',
+        words: [
+          { w: 'construct', ph: '/kənˈstrʌkt/', m: '建造', p: [['con-', 'pre', '共同'], ['struct', 'root', '堆建']], logic: '一起堆起来 → 建造', ex: 'They plan to construct a new bridge here.' },
+          { w: 'structure', ph: '/ˈstrʌktʃə/', m: '结构', p: [['struct', 'root', '堆建'], ['-ure', 'suf', '名词']], logic: '堆起来的样子 → 结构', ex: 'The structure of the essay is very clear.' },
+          { w: 'instruct', ph: '/ɪnˈstrʌkt/', m: '指导；指示', p: [['in-', 'pre', '往里'], ['struct', 'root', '堆建']], logic: '往脑子里堆知识 → 指导', ex: 'The coach instructed us to warm up first.' }
+        ]
+      },
+      {
+        root: 'rupt / fract', mean: '断裂、打碎',
+        note: 'rupt 与 fract 都表示断；interrupt 从中间断，fracture 是折断。',
+        words: [
+          { w: 'interrupt', ph: '/ˌɪntəˈrʌpt/', m: '打断', p: [['inter-', 'pre', '之间'], ['rupt', 'root', '断裂']], logic: '从中间断开 → 打断', ex: 'Please do not interrupt me while I speak.' },
+          { w: 'corrupt', ph: '/kəˈrʌpt/', m: '腐败的；腐蚀', p: [['cor-', 'pre', '完全'], ['rupt', 'root', '断裂']], logic: '从里到外全断了 → 腐败', ex: 'The corrupt official was removed from office.' },
+          { w: 'fracture', ph: '/ˈfræktʃə/', m: '骨折；断裂', p: [['fract', 'root', '打碎'], ['-ure', 'suf', '名词']], logic: '骨头被打碎 → 骨折', ex: 'He suffered a small fracture in his wrist.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'time', no: '11', name: '时空 · 时间与地方', icon: 'clock', g1: '#67e8f9', g2: '#0e7490',
+    tags: ['时空', '时间', '空间'],
+    intro: '镜头拉到最远，是时间和空间。chron 时间、tempor 时期、loc 地方——阅读里定位信息的钥匙。',
+    fams: [
+      {
+        root: 'chron', mean: '时间',
+        note: 'chron 来自希腊时间之神；chronic 是拖很久的病，synchronize 是让时间同步。',
+        words: [
+          { w: 'chronic', ph: '/ˈkrɒnɪk/', m: '慢性的；长期的', p: [['chron', 'root', '时间'], ['-ic', 'suf', '形容词']], logic: '拖了很长时间的 → 慢性的', ex: 'He has a chronic back problem.' },
+          { w: 'synchronize', ph: '/ˈsɪŋkrənaɪz/', m: '使同步', p: [['syn-', 'pre', '共同'], ['chron', 'root', '时间'], ['-ize', 'suf', '动词']], logic: '让时间一致 → 同步', ex: 'The two clocks were synchronized before the race.' }
+        ]
+      },
+      {
+        root: 'tempor', mean: '时间、时期',
+        note: 'tempor 是「一段时间」；temporary 暂时的，contemporary 同一时期的。',
+        words: [
+          { w: 'temporary', ph: '/ˈtemprəri/', m: '暂时的', p: [['tempor', 'root', '时间'], ['-ary', 'suf', '形容词']], logic: '只占一段时间 → 暂时的', ex: 'This is only a temporary solution.' },
+          { w: 'contemporary', ph: '/kənˈtemprəri/', m: '当代的；同时代的', p: [['con-', 'pre', '共同'], ['tempor', 'root', '时间'], ['-ary', 'suf', '形容词']], logic: '同一时间 → 当代的', ex: 'The museum collects contemporary art.' },
+          { w: 'tempo', ph: '/ˈtempəʊ/', m: '节奏；速度', p: [['tempor', 'root', '时间'], ['-o', 'suf', '名词']], logic: '时间推进的快慢 → 节奏', ex: 'The song has a slow tempo.' }
+        ]
+      },
+      {
+        root: 'loc', mean: '地方',
+        note: 'loc 是地点；locate 找到地方，allocate 把东西分到不同地方。',
+        words: [
+          { w: 'local', ph: '/ˈləʊkl/', m: '当地的', p: [['loc', 'root', '地方'], ['-al', 'suf', '形容词']], logic: '属于这个地方的 → 当地的', ex: 'We tried some local food in the small town.' },
+          { w: 'locate', ph: '/ləʊˈkeɪt/', m: '定位；位于', p: [['loc', 'root', '地方'], ['-ate', 'suf', '动词']], logic: '确定地方 → 定位', ex: 'The hotel is located near the station.' },
+          { w: 'allocate', ph: '/ˈæləkeɪt/', m: '分配', p: [['al-', 'pre', '朝向'], ['loc', 'root', '地方'], ['-ate', 'suf', '动词']], logic: '把东西分到各个地方 → 分配', ex: 'The teacher allocated ten minutes for discussion.' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'society', no: '12', name: '社会 · 人与群', icon: 'globe', g1: '#c4b5fd', g2: '#5b21b6',
+    tags: ['社会', '人群'],
+    intro: '最后一圈，是人与社会这张大网。soci 同伴、civ 公民、popul 人民——写作里谈社会，绕不开它们。',
+    fams: [
+      {
+        root: 'soci', mean: '同伴、社会',
+        note: 'soci 是「伙伴」，社会就是一群人结成伴。',
+        words: [
+          { w: 'social', ph: '/ˈsəʊʃl/', m: '社会的；社交的', p: [['soci', 'root', '同伴'], ['-al', 'suf', '形容词']], logic: '跟同伴有关的 → 社会的', ex: 'Social media changes how we communicate.' },
+          { w: 'associate', ph: '/əˈsəʊʃieɪt/', m: '联想；交往', p: [['as-', 'pre', '朝向'], ['soci', 'root', '同伴'], ['-ate', 'suf', '动词']], logic: '朝向同伴、连在一起 → 联想、交往', ex: 'We associate red with luck in China.' },
+          { w: 'society', ph: '/səˈsaɪəti/', m: '社会', p: [['soci', 'root', '同伴'], ['-ety', 'suf', '名词']], logic: '同伴结成的整体 → 社会', ex: 'Technology plays a big role in modern society.' }
+        ]
+      },
+      {
+        root: 'polit / civ', mean: '城邦、公民',
+        note: 'polit 来自希腊「城邦」，civ 来自拉丁「公民」——城市与公民，就是政治的开始。',
+        words: [
+          { w: 'political', ph: '/pəˈlɪtɪkl/', m: '政治的', p: [['polit', 'root', '城邦'], ['-ical', 'suf', '形容词']], logic: '管理城邦的 → 政治的', ex: 'He avoids political discussions at dinner.' },
+          { w: 'civil', ph: '/ˈsɪvl/', m: '公民的；文明的', p: [['civ', 'root', '公民'], ['-il', 'suf', '形容词']], logic: '属于公民的 → 公民的', ex: 'Every citizen has civil rights.' },
+          { w: 'civilization', ph: '/ˌsɪvəlaɪˈzeɪʃn/', m: '文明', p: [['civil', 'root', '公民'], ['-ization', 'suf', '名词']], logic: '公民社会发展到一定程度 → 文明', ex: 'Ancient civilizations left many buildings behind.' }
+        ]
+      },
+      {
+        root: 'popul / publ', mean: '人民',
+        note: 'popul 与 publ 同源，都是「民众」；popular 是民众喜欢的，public 是民众共同的。',
+        words: [
+          { w: 'popular', ph: '/ˈpɒpjələ/', m: '流行的', p: [['popul', 'root', '人民'], ['-ar', 'suf', '形容词']], logic: '被民众喜欢的 → 流行的', ex: 'This song is popular among students.' },
+          { w: 'public', ph: '/ˈpʌblɪk/', m: '公共的；公众', p: [['publ', 'root', '人民'], ['-ic', 'suf', '形容词']], logic: '属于全体人民的 → 公共的', ex: 'The park is open to the public.' },
+          { w: 'republic', ph: '/rɪˈpʌblɪk/', m: '共和国', p: [['re-', 'pre', '事物'], ['public', 'root', '人民']], logic: '人民共同的事 → 共和国', ex: 'The country became a republic in 1912.' }
+        ]
+      }
+    ]
+  }
+];
+</script>
+<script>
+/* ============ 状态 ============ */
+const KEY = 'wordplanet_v3';
+const SEED = {
+  guideDone: false,
+  learned: {},
+  streak: 6,
+  due: 15,
+  accuracy: 86,
+  todayMinutes: 23,
+  minutes: 128,
+  notebook: [
+    { w: 'conspicuous', split: 'con-（共同）+ spic（看）+ -uous', mean: '大家共同都能看到 → 显眼的', date: '12-02' }
+  ]
+};
+let S = loadState();
+let cur = { ti: 0, fi: 0 };
+let game = null;
+let quiz = null;
+let guideStep = 0;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return JSON.parse(JSON.stringify(SEED));
+    return Object.assign(JSON.parse(JSON.stringify(SEED)), JSON.parse(raw));
+  } catch (e) {
+    return JSON.parse(JSON.stringify(SEED));
+  }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+}
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+function ico(name, cls) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="' + (cls || '') + '">' + ICONS[name] + '</svg>';
+}
+function toast(msg, type) {
+  const box = $('#toast');
+  const el = document.createElement('div');
+  el.className = 'toast ' + (type || '');
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => el.remove(), 2500);
+}
+function speak(text) {
+  try {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.88;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* ============ 数据工具 ============ */
+function allWords() {
+  const arr = [];
+  THEMES.forEach((t, ti) => t.fams.forEach((f, fi) => f.words.forEach(w => {
+    arr.push({ w: w.w, ph: w.ph, m: w.m, p: w.p, logic: w.logic, ex: w.ex, ti: ti, fi: fi, theme: t.name, root: f.root });
+  })));
+  return arr;
+}
+const ALL = allWords();
+function themeStat(t) {
+  let total = 0, done = 0;
+  t.fams.forEach(f => f.words.forEach(w => { total++; if (S.learned[w.w]) done++; }));
+  return { total: total, done: done };
+}
+function famStat(f) {
+  let done = 0;
+  f.words.forEach(w => { if (S.learned[w.w]) done++; });
+  return { total: f.words.length, done: done };
+}
+function learnedCount() { return Object.keys(S.learned).length; }
+
+/* ============ 课程关卡模型 ============ */
+const LESSON_NO = ['一', '二', '三'];
+function shortName(t) { return t.name.split('·')[1].trim(); }
+function lessonLabel(t, fi) { return shortName(t) + ' · ' + LESSON_NO[fi]; }
+function famDone(f) { return f.words.every(w => !!S.learned[w.w]); }
+function lessonStatus(ti, fi) {
+  if (!S.guideDone) return 'locked';
+  let reached = true;
+  for (let i = 0; i < THEMES.length; i++) {
+    for (let j = 0; j < THEMES[i].fams.length; j++) {
+      if (i === ti && j === fi) {
+        if (!reached) return 'locked';
+        return famDone(THEMES[i].fams[j]) ? 'done' : 'current';
+      }
+      if (!famDone(THEMES[i].fams[j])) reached = false;
+    }
+  }
+  return 'locked';
+}
+function themeStatus(ti) {
+  if (lessonStatus(ti, 0) === 'locked') return 'locked';
+  const all = THEMES[ti].fams.every((f, fi) => lessonStatus(ti, fi) === 'done');
+  return all ? 'done' : 'current';
+}
+function currentLesson() {
+  if (!S.guideDone) return { type: 'guide', label: '导学课' };
+  for (let i = 0; i < THEMES.length; i++) {
+    for (let j = 0; j < THEMES[i].fams.length; j++) {
+      if (!famDone(THEMES[i].fams[j])) return { type: 'lesson', ti: i, fi: j, label: lessonLabel(THEMES[i], j) };
+    }
+  }
+  return null;
+}
+function courseTotal() {
+  let n = 1;
+  THEMES.forEach(t => n += t.fams.length);
+  return n;
+}
+function courseDone() {
+  let n = S.guideDone ? 1 : 0;
+  THEMES.forEach(t => t.fams.forEach(f => { if (famDone(f)) n++; }));
+  return n;
+}
+function nextLessonLabel(ti, fi) {
+  if (fi + 1 < THEMES[ti].fams.length) return lessonLabel(THEMES[ti], fi + 1);
+  if (ti + 1 < THEMES.length) return lessonLabel(THEMES[ti + 1], 0);
+  return null;
+}
+function themeLessonCount(t) { return t.fams.length; }
+
+/* ============ 视图切换 ============ */
+function show(view) {
+  $$('.view').forEach(v => v.classList.remove('active'));
+  $('#view-' + view).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (view === 'query') renderQuery();
+  const nav = { map: 'map', theme: 'map', family: 'map', game: 'map', review: 'review', notebook: 'notebook', profile: 'profile', query: null };
+  $$('.navbtn').forEach(b => b.classList.toggle('on', b.dataset.nav === nav[view]));
+}
+function goMap() {
+  renderMap(); updateHero(); show('map');
+  requestAnimationFrame(() => requestAnimationFrame(centerChain));
+}
+
+/* ============ 星球地图 ============ */
+function renderStars() {
+  const box = $('#stars');
+  if (box.dataset.done) return;
+  let html = '';
+  for (let i = 0; i < 54; i++) {
+    const size = Math.random() < 0.82 ? 1.6 : 2.6;
+    html += '<i class="star" style="left:' + (Math.random() * 100).toFixed(2) + '%;top:' + (Math.random() * 100).toFixed(2) +
+      '%;width:' + size + 'px;height:' + size + 'px;animation-delay:' + (Math.random() * 4).toFixed(2) + 's"></i>';
+  }
+  box.innerHTML = html;
+  box.dataset.done = '1';
+}
+
+/* ============ 关卡链 ============ */
+const CHAIN = (function () {
+  const arr = [{ type: 'guide' }];
+  THEMES.forEach((t, ti) => t.fams.forEach((f, fi) => arr.push({ type: 'lesson', ti: ti, fi: fi })));
+  return arr;
+})();
+
+function chainIndex() {
+  if (!S.guideDone) return 0;
+  for (let i = 1; i < CHAIN.length; i++) {
+    const c = CHAIN[i];
+    if (!famDone(THEMES[c.ti].fams[c.fi])) return i;
+  }
+  return CHAIN.length;
+}
+
+function centerChain() {
+  const track = $('#chainTrack'), vp = $('#chainVp');
+  if (!track || !vp || !track.children.length) return;
+  const nodes = track.children;
+  const ci = Math.min(chainIndex(), nodes.length - 1);
+  const w = nodes[0].getBoundingClientRect().width;
+  const gap = parseFloat(getComputedStyle(track).columnGap) || 26;
+  const offset = vp.clientWidth / 2 - w / 2 - ci * (w + gap);
+  track.style.transform = 'translateX(' + offset + 'px)';
+}
+
+function renderMap() {
+  const track = $('#chainTrack');
+  if (!track) return;
+  const ci = chainIndex();
+  track.innerHTML = CHAIN.map((c, i) => {
+    const state = i < ci ? 'done' : (i === ci ? 'cur' : 'lock');
+    let title, sub, icon, meta, g1 = '#6ea8ff', g2 = '#1e4fd8', no = '00', stateText;
+    if (c.type === 'guide') {
+      title = '导学课'; sub = '先学怎么拆'; icon = 'search'; meta = '约 4 分钟';
+      stateText = state === 'done' ? '已通关' : (state === 'cur' ? '待闯关' : '未解锁');
+    } else {
+      const t = THEMES[c.ti], f = t.fams[c.fi];
+      title = lessonLabel(t, c.fi);
+      sub = f.root;
+      icon = t.icon;
+      g1 = t.g1; g2 = t.g2; no = t.no;
+      const learned = f.words.filter(w => S.learned[w.w]).length;
+      meta = f.words.length + ' 词 · 约 ' + (3 + f.words.length) + ' 分钟';
+      stateText = state === 'done' ? '已通关' : (state === 'cur' ? (learned ? '进行中' : '待闯关') : '未解锁');
+    }
+    return '<button class="pnode ' + state + '" data-i="' + i + '">' +
+      '<span class="pn-badge">第 ' + (i + 1) + ' 关</span>' +
+      '<span class="pn-ball" style="--g1:' + g1 + ';--g2:' + g2 + '">' +
+        '<span class="pn-no">' + no + '</span>' + ico(icon) +
+        (state === 'done' ? '<span class="pn-check">' + ico('check') + '</span>' : '') +
+      '</span>' +
+      '<span class="pn-title">' + title + '</span>' +
+      '<span class="pn-sub">' + sub + '</span>' +
+      '<span class="pn-state">' + stateText + '</span>' +
+    '</button>';
+  }).join('');
+  updateChainBar();
+  requestAnimationFrame(centerChain);
+}
+
+function updateChainBar() {
+  const total = courseTotal(), done = courseDone();
+  const ci = Math.min(chainIndex(), CHAIN.length - 1);
+  const set = (id, v) => { const el = $('#' + id); if (el) el.textContent = v; };
+  set('chainNo', Math.min(ci + 1, total));
+  set('chainDone', done);
+  set('chainDone2', done);
+  const bar = $('#progressBar');
+  if (bar) bar.style.width = Math.round(done / total * 100) + '%';
+  const tip = $('#chainTip');
+  if (tip) tip.textContent = ci >= CHAIN.length ? '全课通关，去复习把词守住' : '左边是走过的，中间是现在，右边是下一关';
+}
+
+function updateHero() {
+  const total = courseTotal(), done = courseDone();
+  const ci = Math.min(chainIndex(), CHAIN.length - 1);
+  const set = (id, v) => { const el = $('#' + id); if (el) el.textContent = v; };
+  set('chainNo', Math.min(ci + 1, total));
+  set('chainDone', done);
+  set('chainDone2', done);
+  set('todayMin', S.todayMinutes || 23);
+  set('dueBadge', S.due);
+  set('nbBadge', S.notebook.length);
+  const bar = $('#progressBar');
+  if (bar) bar.style.width = Math.round(done / total * 100) + '%';
+}
+
+/* ============ 关卡弹窗 / 总览 ============ */
+function nodeStatus(i) {
+  const ci = chainIndex();
+  if (i < ci) return 'done';
+  if (i === ci) return 'cur';
+  return 'lock';
+}
+
+function closeLevel() { $('#levelOverlay').classList.remove('open'); }
+
+function openLevel(i) {
+  const c = CHAIN[i];
+  const state = nodeStatus(i);
+  let body = '';
+  if (c.type === 'guide') {
+    const status = S.guideDone
+      ? '这一关已经通关了。可以随时重看：<b>偏旁思维 / 六组通假 / 中缀与空气字母</b>。'
+      : '这是整门课的第 1 关，<b>还没有进行闯关</b>。先用几分钟把「怎么拆」学会，后面的课才有用。';
+    body =
+      '<button class="gclose" onclick="closeLevel()">' + ico('x') + '</button>' +
+      '<span class="lm-kicker">第 1 关 · 导学</span>' +
+      '<div class="lm-title">导学课 · 先学怎么拆</div>' +
+      '<div class="lm-root">偏旁思维 · 六组通假 · 中缀与空气字母</div>' +
+      '<div class="lm-stats"><span><b>1</b>节</span><span><b>4</b>分钟</span><span><b>' + (S.guideDone ? '已通关' : '待闯关') + '</b></span></div>' +
+      '<div class="lm-status">' + status + '</div>' +
+      '<div class="lm-actions"><button class="btn btn-primary" id="lmGo">' + (S.guideDone ? '重看导学' : '开始导学') + '</button></div>';
+  } else {
+    const t = THEMES[c.ti], f = t.fams[c.fi];
+    const learned = f.words.filter(w => S.learned[w.w]).length;
+    let status, primary = '';
+    if (state === 'done') {
+      status = '这一关<b>已通关</b>，' + f.words.length + ' 个词都拆对了。可以再练一遍，或去「总览」里选课整体复习。';
+      primary = '<button class="btn btn-primary" id="lmReview">复习这一课</button>' +
+                '<button class="btn btn-ghost" id="lmWords">查看词表</button>';
+    } else if (state === 'cur') {
+      status = learned
+        ? '你正在这一关：已拆对 <b>' + learned + ' / ' + f.words.length + '</b> 个词。拆完剩下的，链条就会往左走一格。'
+        : '这是第 ' + (i + 1) + ' 关，<b>还没有进行闯关</b>。本课有 ' + f.words.length + ' 个词，先看词表再动手拆。';
+      primary = '<button class="btn btn-primary" id="lmGo">开始闯关</button>' +
+                '<button class="btn btn-ghost" id="lmWords">先看词表</button>';
+    } else {
+      status = '这一关还没解锁。先通关第 ' + i + ' 关，再回来。';
+    }
+    body =
+      '<button class="gclose" onclick="closeLevel()">' + ico('x') + '</button>' +
+      '<span class="lm-kicker">第 ' + (i + 1) + ' 关 · ' + t.name + '</span>' +
+      '<div class="lm-title">' + lessonLabel(t, c.fi) + '</div>' +
+      '<div class="lm-root">' + f.root + ' · ' + f.mean + '</div>' +
+      '<div class="lm-stats"><span><b>' + f.words.length + '</b>个词</span><span>约<b>' + (3 + f.words.length) + '</b>分钟</span><span>' + (state === 'done' ? '已通关' : (state === 'cur' ? '进行中' : '未解锁')) + '</span></div>' +
+      '<div class="lm-status">' + status + '</div>' +
+      (primary ? '<div class="lm-actions">' + primary + '</div>' : '');
+  }
+  $('#levelBody').innerHTML = body;
+  $('#levelOverlay').classList.add('open');
+  const go = $('#lmGo');
+  if (go) go.onclick = () => {
+    closeLevel();
+    if (c.type === 'guide') openGuide();
+    else openFamily(c.ti, c.fi);
+  };
+  const words = $('#lmWords');
+  if (words) words.onclick = () => { closeLevel(); openFamily(c.ti, c.fi); };
+  const review = $('#lmReview');
+  if (review) review.onclick = () => {
+    closeLevel();
+    startGame(THEMES[c.ti].fams[c.fi].words, { type: 'review', listen: true, from: 'overview' });
+  };
+}
+
+function openOverview() {
+  renderOverview();
+  $('#overviewOverlay').classList.add('open');
+}
+function closeOverview() { $('#overviewOverlay').classList.remove('open'); }
+
+function renderOverview() {
+  const total = courseTotal(), done = courseDone();
+  let rows = '';
+  const guideState = S.guideDone ? 'done' : (nodeStatus(0) === 'cur' ? 'cur' : 'lock');
+  rows += '<div class="ov-theme"><div class="ov-t-head">导学 <span>' + (S.guideDone ? '已通关' : '待闯关') + '</span></div>' +
+    '<div class="ov-chips"><button class="ov-chip ' + guideState + '" data-ov="0">' +
+      '<span class="n">第 1 关</span><span class="t">导学课</span><span class="s">' + (S.guideDone ? '已通关 · 可重看' : '先学怎么拆') + '</span></button></div></div>';
+
+  rows += THEMES.map((t, i) => {
+    const chips = t.fams.map((f, fi) => {
+      const idx = CHAIN.findIndex(c => c.type === 'lesson' && c.ti === i && c.fi === fi);
+      const st = nodeStatus(idx);
+      const learned = f.words.filter(w => S.learned[w.w]).length;
+      const sText = st === 'done' ? '已通关' : (st === 'cur' ? (learned ? '进行中 ' + learned + '/' + f.words.length : '待闯关') : '未解锁');
+      return '<button class="ov-chip ' + st + '" data-ov="' + idx + '">' +
+        '<span class="n">第 ' + (idx + 1) + ' 关</span>' +
+        '<span class="t">' + lessonLabel(t, fi) + '</span>' +
+        '<span class="s">' + sText + ' · ' + f.words.length + ' 词</span></button>';
+    }).join('');
+    const doneCount = t.fams.filter((f, fi) => nodeStatus(CHAIN.findIndex(c => c.type === 'lesson' && c.ti === i && c.fi === fi)) === 'done').length;
+    return '<div class="ov-theme"><div class="ov-t-head">' + t.name + '<span>' + doneCount + ' / ' + t.fams.length + ' 关已通关</span></div>' +
+      '<div class="ov-chips">' + chips + '</div></div>';
+  }).join('');
+
+  const allDone = done >= total;
+  $('#overviewBody').innerHTML =
+    '<button class="gclose" onclick="closeOverview()">' + ico('x') + '</button>' +
+    '<div class="ov-head"><div><h3>课程总览</h3>' +
+      '<p>12 个主题 · 36 节课，加上导学共 37 关。点已通关的课，可以直接把这一课的词整体复习一遍。</p></div>' +
+      '<span class="ov-count">已通关 ' + done + ' / ' + total + '</span></div>' +
+    '<div class="ov-themes">' + rows + '</div>' +
+    '<div class="ov-note ' + (allDone ? 'ok' : '') + '">' +
+      (allDone ? '全课已通关，点任意一课都可以开始整体复习。' : '已通关的课可以点开复习；还没通关的课，先回关卡链把当前这一关拆完。') +
+    '</div>';
+  $$('#overviewBody .ov-chip').forEach(chip => {
+    chip.onclick = () => {
+      const idx = parseInt(chip.dataset.ov, 10);
+      const c = CHAIN[idx], st = nodeStatus(idx);
+      if (st === 'lock') { toast('这一课还没解锁', 'warn'); return; }
+      closeOverview();
+      if (c.type === 'guide') { openGuide(); return; }
+      if (st === 'done') startGame(THEMES[c.ti].fams[c.fi].words, { type: 'review', listen: true, from: 'overview' });
+      else openLevel(idx);
+    };
+  });
+}
+
+/* ============ 主题 ============ */
+function openTheme(ti) {
+  cur.ti = ti;
+  const t = THEMES[ti];
+  $('#themeTitle').textContent = t.name;
+  $('#themeTags').innerHTML = t.tags.map(x => '<span class="tag">' + x + '</span>').join('') +
+    '<span class="tag">共 ' + t.fams.length + ' 关</span>';
+  $('#themeIntro').textContent = t.intro;
+  $('#famGrid').innerHTML = t.fams.map((f, fi) => {
+    const s = lessonStatus(ti, fi);
+    const done = famStat(f).done;
+    const pct = Math.round(done / f.words.length * 100);
+    const stateText = s === 'done' ? '已通关' : (s === 'current' ? '进行中' : '未解锁');
+    return '<button class="lesson-card ' + s + '" data-fam="' + fi + '">' +
+      '<div class="lc-top"><span class="lc-no">第 ' + (fi + 1) + ' 关 · ' + lessonLabel(t, fi) + '</span>' +
+      '<span class="lc-state">' + stateText + '</span></div>' +
+      '<div class="lc-root">' + f.root + '</div>' +
+      '<div class="lc-mean">' + f.mean + ' · ' + f.words.length + ' 个词 · 约 ' + (3 + f.words.length) + ' 分钟</div>' +
+      '<div class="lc-foot"><div class="mini-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<span>' + done + '/' + f.words.length + '</span></div>' +
+    '</button>';
+  }).join('');
+  show('theme');
+}
+
+/* ============ 家族 ============ */
+function partsHTML(w) {
+  const labels = { pre: '前缀', root: '词根', suf: '后缀' };
+  return w.p.map((p, i) => {
+    const chips = '<span class="part ' + p[1] + '">' + p[0] + '<small>' + p[2] + '</small></span>';
+    return (i ? '<span class="plus">+</span>' : '') + chips;
+  }).join('') + '<span class="plus">=</span><span style="font-size:13.5px;color:#1e40af;font-weight:600">' + w.m + '</span>';
+}
+
+function openFamily(ti, fi) {
+  cur.ti = ti; cur.fi = fi;
+  const t = THEMES[ti], f = t.fams[fi];
+  $('#famTitle').textContent = f.root + ' · ' + f.mean;
+  const globalNo = CHAIN.findIndex(c => c.type === 'lesson' && c.ti === ti && c.fi === fi) + 1;
+  $('#famTag1').textContent = '第 ' + globalNo + ' 关 · ' + lessonLabel(t, fi);
+  $('#famTag2').textContent = '词根家族 · ' + f.words.length + ' 个单词';
+  $('#famNote').textContent = '通假提示：' + f.note;
+  $('#wordList').innerHTML = f.words.map(w => {
+    const done = !!S.learned[w.w];
+    return '<article class="word-card" data-w="' + w.w + '">' +
+      '<div class="word-head" onclick="toggleWord(this)">' +
+        '<span class="w">' + w.w + '</span>' +
+        '<span class="ph">' + w.ph + '</span>' +
+        '<span class="m">' + w.m + '</span>' +
+        (done ? '<span class="wmark">已掌握</span>' : '') +
+        '<button class="spk" onclick="event.stopPropagation();speak(\'' + w.w + '\')" aria-label="发音">' + ico('speak') + '</button>' +
+      '</div>' +
+      '<div class="word-body">' +
+        '<div class="parts">' + partsHTML(w) + '</div>' +
+        '<p class="logic"><b>拆解逻辑</b>　' + w.logic + '</p>' +
+        '<p class="ex"><i>例句</i>' + w.ex + '</p>' +
+        '<div style="margin-top:12px"><button class="btn btn-ghost btn-sm" onclick="markLearned(\'' + w.w + '\',this)">' + (done ? '已掌握' : '标记已掌握') + '</button></div>' +
+      '</div>' +
+    '</article>';
+  }).join('');
+  show('family');
+}
+function toggleWord(head) {
+  head.parentElement.classList.toggle('open');
+}
+function markLearned(word, btn) {
+  if (S.learned[word]) return;
+  S.learned[word] = 1;
+  save();
+  if (btn) { btn.textContent = '已掌握'; btn.disabled = true; }
+  toast('已标记：' + word + ' 加入掌握清单', 'ok');
+  const card = btn && btn.closest('.word-card');
+  if (card && !card.querySelector('.wmark')) {
+    const mark = document.createElement('span');
+    mark.className = 'wmark';
+    mark.textContent = '已掌握';
+    const spk = card.querySelector('.spk');
+    card.querySelector('.word-head').insertBefore(mark, spk);
+  }
+  checkThemeUnlock(cur.ti);
+}
+
+function checkThemeUnlock(ti, fi) {
+  if (fi === undefined) fi = cur.fi;
+  const t = THEMES[ti];
+  const f = t && t.fams[fi];
+  if (!f || !famDone(f)) return;
+  const next = nextLessonLabel(ti, fi);
+  if (next) toast('第 ' + (fi + 1) + ' 关通关，已解锁「' + next + '」', 'ok');
+  else toast('全课通关！接下来用复习把词守住', 'ok');
+}
+</script>
+<script>
+/* ============ 拆词游戏 ============ */
+const SLOT_LABEL = { pre: '前缀', root: '词根', suf: '后缀' };
+function shuffle(a) {
+  const arr = a.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+
+function startGame(words, meta) {
+  if (!words || !words.length) { toast('这个家族还没有可拆的单词'); return; }
+  game = { queue: words, idx: 0, mistakes: 0, meta: meta || {}, slots: [], pieces: [], word: null, locked: false };
+  show('game');
+  loadWord();
+}
+
+function loadWord() {
+  if (!game) return;
+  if (game.idx >= game.queue.length) { renderSummary(); return; }
+  const w = game.word = game.queue[game.idx];
+  game.slots = new Array(w.p.length).fill(null);
+  game.pieces = shuffle(w.p.map((p, i) => ({ i: i, text: p[0], type: p[1], gloss: p[2] })));
+  game.locked = false;
+  $('#gameCount').textContent = (game.idx + 1) + ' / ' + game.queue.length;
+  $('#gameBar').style.width = Math.round(game.idx / game.queue.length * 100) + '%';
+  renderGame();
+}
+
+function renderGame() {
+  const w = game.word;
+  const listen = !!game.meta.listen;
+  const slotsHTML = w.p.map((p, si) => {
+    const pi = game.slots[si];
+    if (pi === null) {
+      return '<div class="slot" data-s="' + si + '"><span class="lbl">' + SLOT_LABEL[p[1]] + '</span>' +
+        '<span style="font-size:11.5px;color:#b9c9dd">拖到这里</span></div>';
+    }
+    const pc = w.p[pi];
+    return '<div class="slot filled" data-s="' + si + '"><span class="lbl">' + SLOT_LABEL[p[1]] + '</span>' +
+      '<div><div class="txt">' + pc[0] + '</div><div class="gl">' + pc[2] + '</div></div></div>';
+  }).join('');
+
+  const trayHTML = game.pieces.filter(pc => game.slots.indexOf(pc.i) < 0)
+    .map(pc => '<button class="piece" draggable="true" data-p="' + pc.i + '">' + pc.text + '</button>').join('');
+
+  const headHTML = listen
+    ? '<div class="gword" style="font-size:26px;display:flex;align-items:center;justify-content:center;gap:10px">' + ico('speak') + '听音拼词</div>' +
+      '<div class="gph">' + w.m + (w.root ? '　·　词根 ' + w.root : '') + '</div>' +
+      '<div class="gtip">不显示原词。先听发音，再把积木拼回这个单词</div>'
+    : '<div class="gword">' + w.w + '</div>' +
+      '<div class="gph">' + w.ph + '</div>' +
+      '<div class="gtip">把积木拖到对应位置：前缀指方向，词根定意思，后缀定词性</div>';
+
+  $('#gameStage').innerHTML =
+    '<div class="game-card">' +
+      headHTML +
+      '<div class="slots" id="gSlots">' + slotsHTML + '</div>' +
+      '<div class="tray" id="gTray">' + (trayHTML || '<span style="font-size:12px;color:#b9c9dd">都拼上了，检查一下顺序</span>') + '</div>' +
+      '<div class="game-tools">' +
+        '<button class="btn btn-ghost btn-sm" id="gHint">提示</button>' +
+        '<button class="btn btn-ghost btn-sm" id="gReset">重来</button>' +
+        '<button class="btn btn-ghost btn-sm" id="gSpeak">再听一遍</button>' +
+      '</div>' +
+    '</div>';
+
+  bindGame();
+  if (listen) setTimeout(() => speak(w.w), 260);
+}
+
+function bindGame() {
+  $$('#gSlots .slot').forEach(slot => {
+    slot.addEventListener('dragover', e => { e.preventDefault(); slot.classList.add('over'); });
+    slot.addEventListener('dragleave', () => slot.classList.remove('over'));
+    slot.addEventListener('drop', e => {
+      e.preventDefault();
+      slot.classList.remove('over');
+      const pi = parseInt(e.dataTransfer.getData('text/plain'), 10);
+      if (!isNaN(pi)) placePiece(pi, parseInt(slot.dataset.s, 10));
+    });
+  });
+  $$('#gTray .piece').forEach(piece => {
+    piece.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', piece.dataset.p));
+    piece.addEventListener('click', () => placePiece(parseInt(piece.dataset.p, 10), parseInt(piece.dataset.p, 10)));
+  });
+  const hint = $('#gHint'), reset = $('#gReset'), spk = $('#gSpeak');
+  if (hint) hint.onclick = gameHint;
+  if (reset) reset.onclick = () => { game.slots = new Array(game.word.p.length).fill(null); renderGame(); };
+  if (spk) spk.onclick = () => speak(game.word.w);
+}
+
+function placePiece(pi, si) {
+  if (!game || game.locked) return;
+  if (game.slots[si] !== null) { toast('这个位置已经拼上了'); return; }
+  if (pi !== si) {
+    game.mistakes++;
+    const el = $('#gSlots .slot[data-s="' + si + '"]');
+    if (el) { el.classList.add('wrong'); setTimeout(() => el.classList.remove('wrong'), 420); }
+    toast('再想想：这块的意思，和「' + SLOT_LABEL[game.word.p[si][1]] + '」对不上', 'warn');
+    return;
+  }
+  game.slots[si] = pi;
+  renderGame();
+  if (game.slots.every(x => x !== null)) {
+    game.locked = true;
+    S.learned[game.word.w] = 1;
+    save();
+    setTimeout(showSuccess, 380);
+  }
+}
+
+function gameHint() {
+  if (!game || game.locked) return;
+  const si = game.slots.indexOf(null);
+  if (si < 0) return;
+  const p = game.word.p[si];
+  toast('第 ' + (si + 1) + ' 块是「' + p[2] + '」，找找哪个积木在说这个意思');
+  const piece = $('#gTray .piece[data-p="' + si + '"]');
+  if (piece) {
+    piece.classList.remove('flash');
+    void piece.offsetWidth;
+    piece.classList.add('flash');
+  }
+}
+
+function showSuccess() {
+  const w = game.word;
+  $('#gameBar').style.width = Math.round((game.idx + 1) / game.queue.length * 100) + '%';
+  const formula = w.p.map(p => p[0]).join(' <i>+</i> ');
+  const isLast = game.idx + 1 >= game.queue.length;
+  const wordHead = game.meta.listen ? '<div class="gword" style="font-size:32px;margin-bottom:2px">' + w.w + '</div>' : '';
+  $('#gameStage').innerHTML =
+    '<div class="game-card"><div class="gsuccess">' +
+      wordHead +
+      '<div class="check-circle">' + ico('check') + '</div>' +
+      '<div class="formula">' + formula + '</div>' +
+      '<div class="glogic">' + w.logic + '</div>' +
+      '<p class="gex"><i style="font-style:normal;color:#8ea3bb;margin-right:6px">例句</i>' + w.ex + '</p>' +
+      '<div class="row">' +
+        '<button class="btn btn-ghost btn-sm" id="sSpeak">听发音</button>' +
+        '<button class="btn btn-primary btn-sm" id="sNext">' + (isLast ? '查看本组结果' : '下一个单词') + '</button>' +
+      '</div>' +
+    '</div></div>';
+  $('#sSpeak').onclick = () => speak(w.w);
+  $('#sNext').onclick = () => { game.idx++; loadWord(); };
+  speak(w.w);
+}
+
+function renderSummary() {
+  const total = game.queue.length;
+  const acc = Math.max(20, Math.round(100 - game.mistakes * 100 / (total * 2)));
+  const fromReview = game.meta.type === 'review';
+  const fromOverview = game.meta.from === 'overview';
+  S.accuracy = Math.round((S.accuracy + acc) / 2);
+  save();
+  $('#gameBar').style.width = '100%';
+  $('#gameCount').textContent = total + ' / ' + total;
+  $('#gameStage').innerHTML =
+    '<div class="game-card"><div class="summary">' +
+      '<div class="check-circle">' + ico('check') + '</div>' +
+      '<div class="big">' + total + '</div>' +
+      '<div class="lbl2">个单词完成拆解 · 拆错 ' + game.mistakes + ' 次</div>' +
+      '<div class="glogic" style="margin-top:16px">本组正确率 ' + acc + '%</div>' +
+      '<p class="gex">这些词已经进入你的复习队列，明天会先考「拆解」，再考「拼写」。</p>' +
+      '<div class="row">' +
+        '<button class="btn btn-primary btn-sm" id="sumAgain">再练一遍</button>' +
+        '<button class="btn btn-ghost btn-sm" id="sumBack">' + (fromOverview ? '返回总览' : (fromReview ? '返回复习' : '回到关卡链')) + '</button>' +
+      '</div>' +
+    '</div></div>';
+  $('#sumAgain').onclick = () => {
+    game.idx = 0; game.mistakes = 0; loadWord();
+  };
+  $('#sumBack').onclick = () => {
+    if (fromOverview) openOverview();
+    else if (fromReview) openReview();
+    else goMap();
+  };
+  checkThemeUnlock(game.meta.ti !== undefined ? game.meta.ti : cur.ti, game.meta.fi);
+}
+
+function quitGame() {
+  if (game && game.meta.from === 'overview') openOverview();
+  else if (game && game.meta.type === 'review') openReview();
+  else if (game && game.meta.ti !== undefined) openFamily(game.meta.ti, game.meta.fi);
+  else goMap();
+}
+
+function continueLearning() {
+  const c = currentLesson();
+  if (!c) { toast('全课通关了，用复习把词守住吧', 'ok'); openReview(); return; }
+  if (c.type === 'guide') { openGuide(); return; }
+  startGame(THEMES[c.ti].fams[c.fi].words, { ti: c.ti, fi: c.fi });
+}
+
+/* ============ 查前缀后缀 ============ */
+function renderQuery() {
+  const stage = document.getElementById('queryStage');
+  if (!stage) return;
+  const preMap = new Map(), sufMap = new Map(), rootMap = new Map();
+  THEMES.forEach(t => t.fams.forEach(f => {
+    const rootKey = f.root.split('/')[0].trim();
+    if (!rootMap.has(rootKey)) rootMap.set(rootKey, { root: rootKey, mean: f.mean, themes: [t.name] });
+    else { const r = rootMap.get(rootKey); if (!r.themes.includes(t.name)) r.themes.push(t.name); }
+    (f.words || []).forEach(w => {
+      (w.p || []).forEach(part => {
+        const [label, type, mean] = part;
+        if (type === 'pre') {
+          if (!preMap.has(label)) preMap.set(label, { label, mean, themes: [t.name], count: 0 });
+          else { const x = preMap.get(label); if (!x.themes.includes(t.name)) x.themes.push(t.name); }
+          preMap.get(label).count++;
+        } else if (type === 'suf') {
+          if (!sufMap.has(label)) sufMap.set(label, { label, mean, themes: [t.name], count: 0 });
+          else { const x = sufMap.get(label); if (!x.themes.includes(t.name)) x.themes.push(t.name); }
+          sufMap.get(label).count++;
+        }
+      });
+    });
+  }));
+  document.getElementById('qPreTag').textContent = '前缀 ' + preMap.size;
+  document.getElementById('qSufTag').textContent = '后缀 ' + sufMap.size;
+  document.getElementById('qRootTag').textContent = '词根 ' + rootMap.size;
+  const pres = [...preMap.values()].sort((a, b) => b.count - a.count).slice(0, 50);
+  const sufs = [...sufMap.values()].sort((a, b) => b.count - a.count).slice(0, 40);
+  const roots = [...rootMap.values()];
+  stage.innerHTML = queryHTML(pres, sufs, roots);
+  const input = stage.querySelector('#qSearch');
+  if (input) input.addEventListener('input', e => {
+    const kw = e.target.value.trim().toLowerCase();
+    const filtered = {
+      pre: pres.filter(x => !kw || x.label.toLowerCase().includes(kw) || x.mean.includes(kw)),
+      suf: sufs.filter(x => !kw || x.label.toLowerCase().includes(kw) || x.mean.includes(kw)),
+      root: roots.filter(x => !kw || x.root.toLowerCase().includes(kw) || x.mean.includes(kw))
+    };
+    const wrapper = stage.querySelector('#qCards');
+    if (wrapper) wrapper.innerHTML = queryCardsHTML(filtered);
+  });
+}
+function queryHTML(pres, sufs, roots) {
+  return '<div class="card"><h3>搜索</h3><p class="hint">搜前后缀标签（如 con- / -tion）、中文含义（如 "往里"）、或词根（如 spect）</p><div class="field"><input class="input" id="qSearch" placeholder="输入关键词..."></div></div>'
+    + '<div id="qCards">' + queryCardsHTML({ pre: pres, suf: sufs, root: roots }) + '</div>';
+}
+function queryCardsHTML({ pre, suf, root }) {
+  const groups = [
+    { title: '前缀 · pre', items: pre, kind: 'pre' },
+    { title: '后缀 · suf', items: suf, kind: 'suf' },
+    { title: '词根 · root', items: root, kind: 'root' }
+  ];
+  let out = '';
+  groups.forEach(g => {
+    if (!g.items.length) return;
+    out += '<div class="card"><h3>' + g.title + '（' + g.items.length + '）</h3><div class="q-grid">';
+    g.items.forEach(x => {
+      const label = g.kind === 'root' ? x.root : x.label;
+      const mean = x.mean;
+      const tags = (x.themes || []).slice(0, 3).map(t => '<span class="tag">' + t + '</span>').join('');
+      const count = x.count ? '<span class="q-count">×' + x.count + '</span>' : '';
+      out += '<div class="q-card"><div class="q-label">' + label + ' ' + count + '</div><div class="q-mean">' + mean + '</div><div class="q-tags">' + tags + '</div></div>';
+    });
+    out += '</div></div>';
+  });
+  if (!out) out = '<div class="card"><p class="hint" style="text-align:center;padding:20px 0">没有匹配的结果</p></div>';
+  return out;
+}
+/* ============ 复习 ============ */
+function openReview() {
+  renderReviewHome();
+  show('review');
+}
+
+function renderReviewHome() {
+  const due = S.due;
+  const l1 = Math.min(10, Math.max(4, due));
+  const l2 = Math.max(2, Math.round(due * 0.4));
+  const l3 = Math.max(1, Math.round(due * 0.2));
+  $('#reviewStage').innerHTML =
+    '<div class="levels">' +
+      '<div class="level"><span class="lv-badge lv1">LEVEL 1</span><h3>认词</h3>' +
+        '<p>看单词选释义，先把「熟脸」找回来。答错会自动降级重学。</p>' +
+        '<div class="cnt">今日到期 <b>' + l1 + '</b> 个</div>' +
+        '<button class="btn btn-primary btn-sm" data-lv="1" style="width:100%;justify-content:center">开始认词</button></div>' +
+      '<div class="level"><span class="lv-badge lv2">LEVEL 2</span><h3>拆词</h3>' +
+        '<p>只播读音，不显示单词。听发音，把打散的前缀、词根、后缀拼回原词。</p>' +
+        '<div class="cnt">今日到期 <b>' + l2 + '</b> 个</div>' +
+        '<button class="btn btn-primary btn-sm" data-lv="2" style="width:100%;justify-content:center">开始听音拆词</button></div>' +
+      '<div class="level"><span class="lv-badge lv3">LEVEL 3</span><h3>拼写听写</h3>' +
+        '<p>听发音，键盘拼出完整单词。只考标记过「需要拼写」的词。</p>' +
+        '<div class="cnt">今日到期 <b>' + l3 + '</b> 个</div>' +
+        '<button class="btn btn-primary btn-sm" data-lv="3" style="width:100%;justify-content:center">开始听写</button></div>' +
+    '</div>' +
+    '<div class="review-note"><b>为什么先拆再拼？</b>　认词只要求「见过能认」，拆词要求「理解结构」，听写才要求「准确输出」。三级递进，比一上来就听写更省力，也更符合遗忘曲线的节奏——今天错过的词，明天会先回到 Level 1。</div>';
+  $$('#reviewStage [data-lv]').forEach(b => b.onclick = () => startReviewLevel(parseInt(b.dataset.lv, 10)));
+}
+
+function startReviewLevel(level) {
+  if (level === 2) {
+    startGame(shuffle(ALL).slice(0, 5), { type: 'review', listen: true });
+    return;
+  }
+  const count = level === 1 ? 6 : 5;
+  const items = shuffle(ALL).slice(0, count).map(w => {
+    if (level === 1) {
+      const pool = ALL.filter(x => x.m !== w.m).map(x => x.m);
+      const opts = shuffle([w.m].concat(shuffle(pool).slice(0, 3)));
+      return { w: w, opts: opts, answer: w.m };
+    }
+    return { w: w };
+  });
+  quiz = { level: level, items: items, idx: 0, right: 0, locked: false };
+  renderQuiz();
+}
+
+function reviewBack() {
+  renderReviewHome();
+}
+
+function renderQuiz() {
+  if (!quiz) return;
+  if (quiz.idx >= quiz.items.length) { renderQuizResult(); return; }
+  const item = quiz.items[quiz.idx];
+  const w = item.w;
+  const isL1 = quiz.level === 1;
+  $('#reviewStage').innerHTML =
+    '<div class="quiz-card">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center">' +
+        '<span class="qtag">LEVEL ' + quiz.level + ' · ' + (isL1 ? '认词' : '拼写听写') + '</span>' +
+        '<span class="gcount">' + (quiz.idx + 1) + ' / ' + quiz.items.length + '</span>' +
+      '</div>' +
+      (isL1
+        ? '<div class="qword">' + w.w + '</div><p class="qph">' + w.ph + '</p>' +
+          '<div class="opts" id="qOpts">' + item.opts.map(o => '<button class="opt" data-o="' + o + '">' + o + '</button>').join('') + '</div>'
+        : '<div class="qword" style="font-size:22px;color:#5c748f;margin-top:24px">听发音，拼出这个单词</div>' +
+          '<p class="qph">' + w.m + ' · ' + w.root + '</p>' +
+          '<div class="dict-row"><button class="btn btn-ghost btn-sm" id="qPlay" style="flex:0 0 auto">再听一遍</button>' +
+          '<input class="dict-input" id="qInput" placeholder="输入完整拼写" autocomplete="off" autocapitalize="off" spellcheck="false"></div>' +
+          '<div style="margin-top:14px"><button class="btn btn-primary btn-sm" id="qSubmit" style="width:100%;justify-content:center">提交拼写</button></div>'
+      ) +
+      '<div class="qfoot"><button class="btn btn-ghost btn-sm" onclick="reviewBack()">退出复习</button>' +
+      '<span>答错会自动回到明日队列</span></div>' +
+    '</div>';
+
+  if (isL1) {
+    $$('#qOpts .opt').forEach(btn => btn.onclick = () => answerChoice(btn, item));
+  } else {
+    speak(w.w);
+    $('#qPlay').onclick = () => speak(w.w);
+    const input = $('#qInput');
+    input.focus();
+    $('#qSubmit').onclick = () => submitSpelling(input.value, item);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') submitSpelling(input.value, item); });
+  }
+}
+
+function answerChoice(btn, item) {
+  if (quiz.locked) return;
+  quiz.locked = true;
+  const ok = btn.dataset.o === item.answer;
+  $$('#qOpts .opt').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.o === item.answer) b.classList.add('correct');
+  });
+  if (ok) { quiz.right++; btn.classList.add('correct'); }
+  else btn.classList.add('wrong');
+  setTimeout(() => { quiz.idx++; quiz.locked = false; renderQuiz(); }, ok ? 620 : 1050);
+}
+
+function submitSpelling(value, item) {
+  if (quiz.locked) return;
+  const val = (value || '').trim().toLowerCase();
+  if (!val) { toast('先写下你听到的单词'); return; }
+  quiz.locked = true;
+  const ok = val === item.w.w.toLowerCase();
+  if (ok) quiz.right++;
+  $('#qSubmit').disabled = true;
+  toast(ok ? '拼对了：' + item.w.w : '正确拼写：' + item.w.w, ok ? 'ok' : 'warn');
+  const box = document.createElement('div');
+  box.className = ok ? 'fb-ok' : 'fb-no';
+  box.style.marginTop = '14px';
+  box.innerHTML = (ok ? '<b>正确</b>' : '<b>差一点</b>') + '　' + item.w.p.map(p => p[0] + '（' + p[2] + '）').join(' + ') +
+    '<br>' + item.w.logic;
+  $('#reviewStage .quiz-card').appendChild(box);
+  setTimeout(() => { quiz.idx++; quiz.locked = false; renderQuiz(); }, 1350);
+}
+
+function renderQuizResult() {
+  const acc = Math.round(quiz.right / quiz.items.length * 100);
+  const dec = quiz.level === 1 ? 2 : 1;
+  S.due = Math.max(0, S.due - dec);
+  S.accuracy = Math.round((S.accuracy + acc) / 2);
+  S.learned = S.learned || {};
+  save();
+  updateHero();
+  $('#reviewStage').innerHTML =
+    '<div class="quiz-card" style="text-align:center">' +
+      '<div class="check-circle" style="margin-top:6px">' + ico('check') + '</div>' +
+      '<div class="big" style="font-size:42px;font-weight:700;color:#2563eb">' + acc + '%</div>' +
+      '<div class="lbl2" style="font-size:12.5px;color:#8ea3bb;margin-top:6px">本轮正确 ' + quiz.right + ' / ' + quiz.items.length + '</div>' +
+      '<p class="gex" style="margin-top:14px">' + (acc >= 80 ? '这批词基本稳了，明天会拉长复习间隔。' : '别急，答错的词明天会先回到 Level 1 重新认一遍。') + '</p>' +
+      '<div class="row" style="display:flex;gap:10px;justify-content:center;margin-top:18px">' +
+        '<button class="btn btn-primary btn-sm" onclick="openReview()">返回复习</button>' +
+        '<button class="btn btn-ghost btn-sm" onclick="goMap()">回到地图</button>' +
+      '</div>' +
+    '</div>';
+}
+
+/* ============ 生词破译本 ============ */
+const ROOT_INDEX = (() => {
+  const map = {};
+  THEMES.forEach((t, ti) => t.fams.forEach((f, fi) => {
+    f.root.split('/').forEach(r => {
+      const key = r.trim().toLowerCase();
+      if (key) map[key] = { mean: f.mean, root: key, ti: ti, fi: fi };
+    });
+  }));
+  return map;
+})();
+
+function todayStr() {
+  const d = new Date();
+  const m = ('0' + (d.getMonth() + 1)).slice(-2);
+  const day = ('0' + d.getDate()).slice(-2);
+  return m + '-' + day;
+}
+
+function renderNotebook() {
+  $('#nbCount').textContent = '· ' + S.notebook.length + ' 条';
+  if (!S.notebook.length) {
+    $('#nbList').innerHTML = '<div class="nb-empty">还没有记录。<br>去阅读里抓一个带 spect / vis / port 的生词试试。</div>';
+    return;
+  }
+  $('#nbList').innerHTML = S.notebook.map(n =>
+    '<div class="nb-item"><div class="r1"><span class="w">' + n.w + '</span><span class="d">' + n.date + '</span></div>' +
+    '<div class="s">' + n.split + '</div><div class="m">' + n.mean + '</div></div>'
+  ).join('');
+}
+
+function checkNotebook() {
+  const word = ($('#nbWord').value || '').trim();
+  const pre = ($('#nbPre').value || '').trim();
+  const rootRaw = ($('#nbRoot').value || '').trim();
+  const suf = ($('#nbSuf').value || '').trim();
+  const fb = $('#nbFeedback');
+  if (!rootRaw) {
+    fb.innerHTML = '<div class="fb-no">先填上你认出的<b>词根</b>——哪怕只认出一半，也比直接查答案有用。<div class="root-chips">' +
+      '<button data-fill="spect">spect</button><button data-fill="vis">vis</button><button data-fill="dict">dict</button>' +
+      '<button data-fill="port">port</button><button data-fill="fer">fer</button><button data-fill="cred">cred</button></div></div>';
+    $$('#nbFeedback [data-fill]').forEach(b => b.onclick = () => { $('#nbRoot').value = b.dataset.fill; });
+    return;
+  }
+  const key = rootRaw.toLowerCase().replace(/[^a-z]/g, '');
+  const hit = ROOT_INDEX[key];
+  if (!hit) {
+    fb.innerHTML = '<div class="fb-no">这个拆解我还没在课程家族里找到「' + rootRaw + '」。<br>不影响，先把它记进拆解本，课堂上遇到再回来补。<div class="root-chips">' +
+      '<button data-fill="spect">spect</button><button data-fill="vis">vis</button><button data-fill="dict">dict</button>' +
+      '<button data-fill="port">port</button><button data-fill="fer">fer</button><button data-fill="cred">cred</button></div></div>';
+    $$('#nbFeedback [data-fill]').forEach(b => b.onclick = () => { $('#nbRoot').value = b.dataset.fill; });
+    if (word) saveNotebook(word, [pre, rootRaw, suf].filter(Boolean).join(' + '), '待补充释义');
+    return;
+  }
+  const fam = THEMES[hit.ti].fams[hit.fi];
+  const samples = fam.words.slice(0, 3).map(w => w.w).join(' / ');
+  fb.innerHTML = '<div class="fb-ok"><b>拆对了：' + rootRaw + ' = ' + hit.mean + '</b><br>' +
+    '你抓到的是「' + fam.root + '」家族。同家族的词还有：' + samples + '。<br>' +
+    '<span style="color:#4a7a5c">下一步：把整词意思猜出来，再对照词典验证——猜错也记下来。</span></div>';
+  if (word) saveNotebook(word, [pre, rootRaw, suf].filter(Boolean).join(' + '), hit.mean + '（' + fam.root + '）');
+}
+
+function saveNotebook(word, split, mean) {
+  S.notebook.unshift({ w: word, split: split, mean: mean, date: todayStr() });
+  save();
+  renderNotebook();
+  $('#nbWord').value = ''; $('#nbPre').value = ''; $('#nbRoot').value = ''; $('#nbSuf').value = '';
+  toast('已记入拆解本', 'ok');
+}
+</script>
+<script>
+/* ============ 我的 ============ */
+function renderProfile() {
+  let fams = 0;
+  THEMES.forEach(t => t.fams.forEach(f => {
+    if (f.words.some(w => S.learned[w.w])) fams++;
+  }));
+  $('#ps1').innerHTML = learnedCount() + '<small>词</small>';
+  $('#ps2').innerHTML = fams + '<small>个</small>';
+  $('#ps3').innerHTML = S.streak + '<small>天</small>';
+  $('#ps4').innerHTML = S.accuracy + '<small>%</small>';
+  $('#pdesc').textContent = '已坚持 ' + S.streak + ' 天，通关 ' + courseDone() + ' / ' + courseTotal() + ' 课，拆解本记了 ' + S.notebook.length + ' 条。';
+}
+
+/* ============ 导学课 ============ */
+const GUIDE_STEPS = [
+  '<p class="gkicker">STEP 1 / 3 · 先换个脑子</p>' +
+  '<h3>单词不是一张张陌生的脸，<br>而是一串串亲戚</h3>' +
+  '<p>中文里「江、河、湖、海」为什么能放一起记？因为它们都带三点水，都跟水有关。这个三点水，就是这一串字共同的「根」。</p>' +
+  '<p>英语一模一样：每个词里都藏着一个管核心意思的「偏旁」，我们叫它<b>词根</b>。</p>' +
+  '<div class="gdemo"><span class="gchip pre">re-</span><span class="gplus">+</span><span class="gchip root">spect</span><span class="gplus">=</span><span class="gres">反复地看 → 尊重</span></div>' +
+  '<p>认住 <b>spect = 看</b>，inspect、expect、respect、prospect 这一串词，你都能自己拆开猜——以熟带生，越滚越大。</p>',
+
+  '<p class="gkicker">STEP 2 / 3 · 词根会「变脸」</p>' +
+  '<h3>六组通假规律，<br>把变形的词根认回一家</h3>' +
+  '<p>spect 会变成 spec、spic：e 换 i、c 换 ct，长相变了，意思不变。这就是英语的「通假」。</p>' +
+  '<div class="ggroups">' +
+    '<div><span>元音通假</span><p>a e i o u y</p></div>' +
+    '<div><span>辅音 1</span><p>b p f v ph m</p></div>' +
+    '<div><span>辅音 2</span><p>t d z s c th</p></div>' +
+    '<div><span>辅音 3</span><p>k g x c q h</p></div>' +
+    '<div><span>辅音 4</span><p>l r n m</p></div>' +
+    '<div><span>辅音 5</span><p>u v w</p></div>' +
+  '</div>' +
+  '<p class="gtip">用法举例：foot 和 ped 为什么是一家？f ↔ p、oo ↔ e、t ↔ d，三条通假一叠，脚还是脚。</p>',
+
+  '<p class="gkicker">STEP 3 / 3 · 两个小零件</p>' +
+  '<h3>中缀与空气字母：<br>拆词时可以直接跳过</h3>' +
+  '<p><b>中缀</b>是夹在词根和词缀之间、只负责顺口的连接字母。比如 spec + <b>ul</b> + ate = speculate，ul 不承担意思。</p>' +
+  '<p><b>空气字母</b>是不发音、也不带意思的历史遗留字母：debt 的 b、sign 的 g、island 的 s，拆词时忽略即可。</p>' +
+  '<div class="gfinal">准备好了吗？<br>通关这一关，关卡链就会往前走一格。你的第一关是 <b>看 · 一（spect 家族）</b>。</div>'
+];
+
+function openGuide() {
+  guideStep = 0;
+  renderGuide();
+  $('#guideOverlay').classList.add('open');
+}
+
+function renderGuide() {
+  $('#guideBody').innerHTML = GUIDE_STEPS[guideStep];
+  $('#guideDots').innerHTML = GUIDE_STEPS.map((_, i) => '<i class="' + (i === guideStep ? 'on' : '') + '"></i>').join('');
+  $('#guidePrev').disabled = guideStep === 0;
+  $('#guidePrev').style.opacity = guideStep === 0 ? .45 : 1;
+  $('#guideNext').textContent = guideStep === GUIDE_STEPS.length - 1 ? '完成导学，进入星球' : '下一步';
+}
+
+function closeGuide(markDone) {
+  $('#guideOverlay').classList.remove('open');
+  if (markDone && !S.guideDone) {
+    S.guideDone = true;
+    save();
+    toast('第 1 关通关！已解锁「看 · 一」', 'ok');
+    renderMap();
+    updateHero();
+  }
+}
+
+/* ============ 初始化与事件 ============ */
+function bindEvents() {
+  $('#meBtn').onclick = () => { renderProfile(); show('profile'); };
+  $('#btnReview').onclick = openReview;
+  $('#btnNotebook').onclick = () => { renderNotebook(); show('notebook'); };
+  $('#btnQuery').onclick = () => show('query');
+
+  $('#chainTrack').addEventListener('click', e => {
+    const el = e.target.closest('.pnode');
+    if (!el) return;
+    openLevel(parseInt(el.dataset.i, 10));
+  });
+
+  $('#btnOverview').onclick = openOverview;
+  $('#levelOverlay').addEventListener('click', e => { if (e.target.id === 'levelOverlay') closeLevel(); });
+  $('#overviewOverlay').addEventListener('click', e => { if (e.target.id === 'overviewOverlay') closeOverview(); });
+
+  $('#famGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-fam]');
+    if (!b) return;
+    const fi = parseInt(b.dataset.fam, 10);
+    if (lessonStatus(cur.ti, fi) === 'locked') {
+      toast('这一关还没解锁，先通关第 ' + fi + ' 关', 'warn');
+      return;
+    }
+    openFamily(cur.ti, fi);
+  });
+
+  $('#famBack').onclick = goMap;
+  $('#famPlay').onclick = () => {
+    const f = THEMES[cur.ti].fams[cur.fi];
+    startGame(f.words, { ti: cur.ti, fi: cur.fi });
+  };
+
+  $('#guidePrev').onclick = () => { if (guideStep > 0) { guideStep--; renderGuide(); } };
+  $('#guideNext').onclick = () => {
+    if (guideStep < GUIDE_STEPS.length - 1) { guideStep++; renderGuide(); }
+    else closeGuide(true);
+  };
+  $('#guideClose').onclick = () => closeGuide(false);
+
+  $('#nbCheck').onclick = checkNotebook;
+  $('#nbWord').addEventListener('keydown', e => { if (e.key === 'Enter') checkNotebook(); });
+
+  $('#btnGuideAgain').onclick = openGuide;
+  $('#btnUnlockAll').onclick = () => {
+    S.guideDone = true;
+    ALL.forEach(w => { S.learned[w.w] = 1; });
+    save(); renderMap(); updateHero();
+    toast('演示模式：全部课时已标记通关', 'ok');
+  };
+  $('#btnReset').onclick = () => {
+    S = JSON.parse(JSON.stringify(SEED));
+    S.guideDone = false;
+    S.learned = {};
+    S.notebook = [];
+    save();
+    renderMap(); updateHero(); renderNotebook(); renderProfile();
+    goMap();
+    openGuide();
+    toast('已重置，从第 1 关导学课重新开始');
+  };
+  const sw = $('#swRemind');
+  sw.onclick = () => sw.classList.toggle('on');
+
+  window.addEventListener('resize', centerChain);
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if ($('#guideOverlay').classList.contains('open')) closeGuide(false);
+      else if ($('#levelOverlay').classList.contains('open')) closeLevel();
+      else if ($('#overviewOverlay').classList.contains('open')) closeOverview();
+    }
+  });
+}
+
+/* 启动 */
+renderMap();
+updateHero();
+renderNotebook();
+bindEvents();
+</script>
+</body>
+</html>

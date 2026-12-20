@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>主题行入口 Demo · A vs B</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+body{background:#0b1220;min-height:100vh;color:#e8eef7;padding:24px 16px 120px}
+h1{font-size:16px;font-weight:600;color:#cbd5e1;text-align:center;margin-bottom:4px}
+.sub{font-size:12px;color:#64748b;text-align:center;margin-bottom:24px}
+.demo{max-width:420px;margin:0 auto 32px}
+.demo-label{font-size:13px;font-weight:700;color:#94a3b8;margin-bottom:10px;letter-spacing:.5px}
+.demo-label em{font-style:normal;background:#4f46e5;color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;margin-left:8px;font-weight:500}
+
+/* ============ 主题行（两种 demo 共用） ============ */
+.theme-row{background:#141e30;border:1px solid #1e2d47;border-radius:14px;padding:14px 16px;margin-bottom:12px;cursor:pointer;transition:.15s}
+.theme-row:active{transform:scale(.99);background:#18253d}
+.theme-row-head{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.theme-no{font-size:11px;font-weight:700;color:#fbbf24;letter-spacing:1.5px}
+.theme-name{font-size:16px;font-weight:700;color:#f1f5f9}
+.theme-en{font-size:11px;color:#64748b;margin-left:auto;letter-spacing:.3px}
+.theme-fams{display:flex;gap:10px}
+.planet{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;position:relative;cursor:pointer;transition:.15s}
+.planet-done{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.planet-done::after{content:'✓';font-size:18px}
+.planet-cur{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;animation:pulse 1.6s ease-in-out infinite}
+.planet-cur::after{content:'👁';font-size:22px}
+.planet-lock{background:#1e2d47;color:#475569}
+.planet-lock::after{content:'🔒';font-size:16px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(99,102,241,.5)}50%{box-shadow:0 0 0 10px rgba(99,102,241,0)}}
+.planet-label{font-size:10px;color:#64748b;text-align:center;margin-top:4px}
+.planet-wrap{display:flex;flex-direction:column;align-items:center;flex:1}
+
+/* ============ Demo A：跳页面 ============ */
+.demo-a .mask{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;opacity:0;pointer-events:none;transition:.2s}
+.demo-a .mask.on{opacity:1;pointer-events:auto}
+.demo-a .page{position:fixed;inset:0;background:#0b1220;z-index:1000;transform:translateX(100%);transition:.28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.demo-a .page.on{transform:translateX(0)}
+.page-head{display:flex;align-items:center;padding:16px 18px;border-bottom:1px solid #1e2d47}
+.page-back{background:#1e2d47;border:none;color:#94a3b8;font-size:18px;width:32px;height:32px;border-radius:8px;cursor:pointer}
+.page-title{margin-left:12px;font-size:15px;font-weight:600;color:#f1f5f9}
+.page-content{flex:1;padding:20px 18px;overflow-y:auto}
+.page-content h3{font-size:12px;color:#64748b;margin-bottom:12px;letter-spacing:1px;text-transform:uppercase}
+.fam-card{background:#141e30;border:1px solid #1e2d47;border-radius:14px;padding:16px;margin-bottom:12px;cursor:pointer;transition:.15s}
+.fam-card:active{transform:scale(.99);background:#18253d}
+.fam-card-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.fam-planet{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff}
+.fam-done{background:linear-gradient(135deg,#10b981,#059669)}
+.fam-cur{background:linear-gradient(135deg,#6366f1,#4f46e5)}
+.fam-lock{background:#1e2d47;color:#475569}
+.fam-title{font-size:15px;font-weight:600;color:#f1f5f9}
+.fam-sub{font-size:11px;color:#64748b}
+.fam-words{font-size:12px;color:#94a3b8;margin-top:6px}
+
+/* ============ Demo B：底部抽屉 ============ */
+.demo-b .mask{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;opacity:0;pointer-events:none;transition:.2s}
+.demo-b .mask.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#141e30;border-radius:20px 20px 0 0;z-index:1000;transform:translateY(100%);transition:.3s cubic-bezier(.4,0,.2,1);padding:14px 18px 24px;max-height:70vh;overflow-y:auto}
+.sheet.on{transform:translateY(0)}
+.sheet-grip{width:40px;height:4px;background:#334155;border-radius:2px;margin:0 auto 12px}
+.sheet-title{font-size:16px;font-weight:700;color:#f1f5f9;margin-bottom:4px}
+.sheet-sub{font-size:11px;color:#64748b;margin-bottom:16px}
+.sheet-fams{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}
+.sheet-fams::-webkit-scrollbar{display:none}
+.sheet-fam{flex:0 0 100px;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.sheet-fam .planet{width:64px;height:64px;margin-bottom:8px}
+.sheet-fam .planet-label{font-size:11px;color:#94a3b8}
+.sheet-fam .planet-root{font-size:10px;color:#64748b;margin-top:2px}
+</style>
+</head>
+<body>
+
+<h1>点主题行入口 · Demo</h1>
+<p class="sub">两种交互方案对比 · 点任意"看 / 说 / 听与光"主题行看效果</p>
+
+<!-- ============================================================ -->
+<!-- Demo A -->
+<!-- ============================================================ -->
+<div class="demo demo-a">
+  <div class="demo-label">A. 跳页面（全页主题详情）<em>推荐</em></div>
+
+  <!-- ========== 地图（可见） ========== -->
+  <div class="theme-row" onclick="openA(0)">
+    <div class="theme-row-head">
+      <span class="theme-no">01</span>
+      <span class="theme-name">看</span>
+      <span class="theme-en">to see</span>
+    </div>
+    <div class="theme-fams">
+      <div class="planet-wrap">
+        <div class="planet planet-done"></div>
+        <div class="planet-label">spect/spic</div>
+      </div>
+      <div class="planet-wrap">
+        <div class="planet planet-cur"></div>
+        <div class="planet-label">vis / vid</div>
+      </div>
+      <div class="planet-wrap">
+        <div class="planet planet-lock"></div>
+        <div class="planet-label">scop</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="theme-row" onclick="openA(1)">
+    <div class="theme-row-head">
+      <span class="theme-no">02</span>
+      <span class="theme-name">说</span>
+      <span class="theme-en">to say</span>
+    </div>
+    <div class="theme-fams">
+      <div class="planet-wrap">
+        <div class="planet planet-done"></div>
+        <div class="planet-label">dict/dic</div>
+      </div>
+      <div class="planet-wrap">
+        <div class="planet planet-lock"></div>
+        <div class="planet-label">claim</div>
+      </div>
+      <div class="planet-wrap">
+        <div class="planet planet-lock"></div>
+        <div class="planet-label">nounce</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 主题详情页（隐藏覆盖层） ========== -->
+  <div class="mask" id="maskA" onclick="closeA()"></div>
+  <div class="page" id="pageA">
+    <div class="page-head">
+      <button class="page-back" onclick="closeA()">‹</button>
+      <div class="page-title" id="pageATitle">看 · to see</div>
+    </div>
+    <div class="page-content">
+      <h3>这个主题有 3 关</h3>
+      <div class="fam-card" onclick="alert('进入 Learn 模式')">
+        <div class="fam-card-head">
+          <div class="fam-planet fam-done">✓</div>
+          <div>
+            <div class="fam-title">spect / spec / spic · 看</div>
+            <div class="fam-sub">完成 · 6 个词</div>
+          </div>
+        </div>
+        <div class="fam-words">inspect · expect · respect · prospect · spectator · conspicuous</div>
+      </div>
+      <div class="fam-card" onclick="alert('进入 Learn 模式')">
+        <div class="fam-card-head">
+          <div class="fam-planet fam-cur">👁</div>
+          <div>
+            <div class="fam-title">vis / vid · 看</div>
+            <div class="fam-sub">进行中 · 4 个词已学</div>
+          </div>
+        </div>
+        <div class="fam-words">visible · vision · revise · provide</div>
+      </div>
+      <div class="fam-card" onclick="alert('需先通关上一关')">
+        <div class="fam-card-head">
+          <div class="fam-planet fam-lock">🔒</div>
+          <div>
+            <div class="fam-title">scop · 看</div>
+            <div class="fam-sub">未解锁</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- Demo B -->
+<!-- ============================================================ -->
+<div class="demo demo-b">
+  <div class="demo-label">B. 底部抽屉 sheet（半屏弹出）</div>
+
+  <!-- ========== 地图（可见） ========== -->
+  <div class="theme-row" onclick="openB(0)">
+    <div class="theme-row-head">
+      <span class="theme-no">01</span>
+      <span class="theme-name">看</span>
+      <span class="theme-en">to see</span>
+    </div>
+    <div class="theme-fams">
+      <div class="planet-wrap">
+        <div class="planet planet-done"></div>
+        <div class="planet-label">spect/spic</div>
+      </div>
+      <div class="planet-wrap">
+        <div class="planet planet-cur"></div>
+        <div class="planet-label">vis / vid</div>
+      </div>
+      <div class="planet-wrap">
+        <div class="planet planet-lock"></div>
+        <div class="planet-label">scop</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="theme-row" onclick="openB(1)">
+    <div class="theme-row-head">
+      <span class="theme-no">02</span>
+      <span class="theme-name">说</span>
+      <span class="theme-en">to say</span>
+    </div>
+    <div class="theme-fams">
+      <div class="planet-wrap">
+        <div class="planet planet-done"></div>
+        <div class="planet-label">dict/dic</div>
+      </div>
+      <div class="planet-wrap">
+        <div class="planet planet-lock"></div>
+        <div class="planet-label">claim</div>
+      </div>
+      <div class="planet-wrap">
+        <div class="planet planet-lock"></div>
+        <div class="planet-label">nounce</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 抽屉（隐藏） ========== -->
+  <div class="mask" id="maskB" onclick="closeB()"></div>
+  <div class="sheet" id="sheetB">
+    <div class="sheet-grip"></div>
+    <div class="sheet-title" id="sheetTitle">看 · to see</div>
+    <div class="sheet-sub">3 关 · 第 2 关进行中</div>
+    <div class="sheet-fams">
+      <div class="sheet-fam" onclick="alert('进入 Learn')">
+        <div class="planet planet-done"></div>
+        <div class="planet-label">spect / spec / spic</div>
+        <div class="planet-root">· 看</div>
+      </div>
+      <div class="sheet-fam" onclick="alert('进入 Learn')">
+        <div class="planet planet-cur"></div>
+        <div class="planet-label">vis / vid</div>
+        <div class="planet-root">· 看</div>
+      </div>
+      <div class="sheet-fam" onclick="alert('未解锁')">
+        <div class="planet planet-lock"></div>
+        <div class="planet-label">scop</div>
+        <div class="planet-root">· 看</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const titles = [
+  { title: '看 · to see', fams: 3 },
+  { title: '说 · to say', fams: 3 }
+];
+function openA(i){
+  document.getElementById('pageATitle').textContent = titles[i].title;
+  document.getElementById('maskA').classList.add('on');
+  document.getElementById('pageA').classList.add('on');
+}
+function closeA(){
+  document.getElementById('pageA').classList.remove('on');
+  setTimeout(()=>document.getElementById('maskA').classList.remove('on'),280);
+}
+function openB(i){
+  document.getElementById('sheetTitle').textContent = titles[i].title;
+  document.getElementById('maskB').classList.add('on');
+  document.getElementById('sheetB').classList.add('on');
+}
+function closeB(){
+  document.getElementById('sheetB').classList.remove('on');
+  setTimeout(()=>document.getElementById('maskB').classList.remove('on'),280);
+}
+</script>
+</body>
+</html>
